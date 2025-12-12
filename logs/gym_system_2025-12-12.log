@@ -1,0 +1,111 @@
+[2025-12-12 01:05:37] [INFO] ========================================
+[2025-12-12 01:05:37] [INFO] Gym Management System Started
+[2025-12-12 01:05:37] [INFO] Version: 1.0.0
+[2025-12-12 01:05:37] [INFO] Date: 2025-12-12
+[2025-12-12 01:05:37] [INFO] ========================================
+[2025-12-12 01:05:37] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-12 01:05:37] [INFO] Loading configuration...
+[2025-12-12 01:05:37] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-12 01:05:37] [INFO] Initializing database...
+[2025-12-12 01:05:37] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-12 01:05:37] [INFO] Database connection established successfully
+[2025-12-12 01:05:37] [INFO] Database tables not found. Initializing schema...
+[2025-12-12 01:05:37] [INFO] Database schema initialized successfully from: database/schema.sql
+[2025-12-12 01:05:37] [INFO] Database schema initialized successfully
+[2025-12-12 01:05:39] [INFO] LoginFrame initialized
+[2025-12-12 01:05:39] [INFO] Application UI launched successfully
+[2025-12-12 01:05:50] [INFO] User logged in: admin
+[2025-12-12 01:05:50] [INFO] User logged in successfully: admin
+[2025-12-12 01:05:50] [INFO] BackgroundDataLoader started
+[2025-12-12 01:05:52] [INFO] BackgroundDataLoader completed successfully
+[2025-12-12 01:05:52] [INFO] AutoRefreshThread initialized with interval: 30000ms
+[2025-12-12 01:05:52] [INFO] AutoRefreshThread started
+[2025-12-12 01:05:52] [INFO] MembershipExpiryChecker initialized with interval: 60000ms
+[2025-12-12 01:05:52] [INFO] MembershipExpiryChecker started
+[2025-12-12 01:05:52] [INFO] MainDashboard initialized for user: admin
+[2025-12-12 01:05:52] [INFO] Found 15 members with expired memberships
+[2025-12-12 01:05:52] [INFO] Updated member 1 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 2 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 3 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 4 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 5 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 6 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 7 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 8 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 9 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 10 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 11 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 12 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 13 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 14 status to expired
+[2025-12-12 01:05:52] [INFO] Updated member 15 status to expired
+[2025-12-12 01:05:52] [INFO] Updated 15 expired memberships
+[2025-12-12 01:05:52] [INFO] Updated 15 expired membership statuses
+[2025-12-12 01:05:52] [INFO] Dashboard data refreshed
+[2025-12-12 01:05:59] [INFO] Dashboard data refreshed
+[2025-12-12 01:06:31] [WARNING] Member validation failed: Invalid phone number
+[2025-12-12 01:06:50] [INFO] User logged out: admin
+[2025-12-12 01:06:50] [INFO] MembershipExpiryChecker interrupted and stopping
+[2025-12-12 01:06:50] [INFO] AutoRefreshThread interrupted and stopping
+[2025-12-12 01:06:50] [INFO] User logged out: admin
+[2025-12-12 01:06:50] [INFO] MembershipExpiryChecker stopped
+[2025-12-12 01:06:50] [INFO] AutoRefreshThread stopped
+[2025-12-12 01:06:50] [INFO] LoginFrame initialized
+[2025-12-12 01:07:08] [INFO] ========================================
+[2025-12-12 01:07:08] [INFO] Gym Management System Shutdown
+[2025-12-12 01:07:08] [INFO] Date: 2025-12-12 01:07:08
+[2025-12-12 01:07:08] [INFO] ========================================
+[2025-12-12 01:07:08] [INFO] Database connection closed successfully
+[2025-12-12 01:11:31] [INFO] ========================================
+[2025-12-12 01:11:31] [INFO] Gym Management System Started
+[2025-12-12 01:11:31] [INFO] Version: 1.0.0
+[2025-12-12 01:11:31] [INFO] Date: 2025-12-12
+[2025-12-12 01:11:31] [INFO] ========================================
+[2025-12-12 01:11:31] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-12 01:11:31] [INFO] Loading configuration...
+[2025-12-12 01:11:31] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-12 01:11:31] [INFO] Initializing database...
+[2025-12-12 01:11:31] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-12 01:11:32] [INFO] Database connection established successfully
+[2025-12-12 01:11:32] [INFO] Database tables verified
+[2025-12-12 01:11:33] [INFO] LoginFrame initialized
+[2025-12-12 01:11:33] [INFO] Application UI launched successfully
+[2025-12-12 01:11:55] [INFO] User logged in: admin
+[2025-12-12 01:11:55] [INFO] User logged in successfully: admin
+[2025-12-12 01:11:55] [INFO] BackgroundDataLoader started
+[2025-12-12 01:11:57] [INFO] BackgroundDataLoader completed successfully
+[2025-12-12 01:11:58] [INFO] AutoRefreshThread initialized with interval: 30000ms
+[2025-12-12 01:11:58] [INFO] AutoRefreshThread started
+[2025-12-12 01:11:58] [INFO] MembershipExpiryChecker initialized with interval: 60000ms
+[2025-12-12 01:11:58] [INFO] MembershipExpiryChecker started
+[2025-12-12 01:11:58] [INFO] MainDashboard initialized for user: admin
+[2025-12-12 01:13:32] [INFO] Payments exported to CSV: exports/payments_export_2025-12-12_01-13-32.csv (15 records)
+[2025-12-12 01:13:32] [INFO] Payments exported to CSV: exports/payments_export_2025-12-12_01-13-32.csv
+[2025-12-12 01:13:36] [INFO] Members exported to CSV: exports/members_export_2025-12-12_01-13-36.csv (15 records)
+[2025-12-12 01:13:36] [INFO] Members exported to CSV: exports/members_export_2025-12-12_01-13-36.csv
+[2025-12-12 01:13:42] [INFO] Members exported to TXT: exports/members_report_2025-12-12_01-13-42.txt (15 records)
+[2025-12-12 01:13:42] [INFO] Members exported to TXT: exports/members_report_2025-12-12_01-13-42.txt
+[2025-12-12 01:47:17] [INFO] ========================================
+[2025-12-12 01:47:17] [INFO] Gym Management System Started
+[2025-12-12 01:47:17] [INFO] Version: 1.0.0
+[2025-12-12 01:47:17] [INFO] Date: 2025-12-12
+[2025-12-12 01:47:17] [INFO] ========================================
+[2025-12-12 01:47:18] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-12 01:47:18] [INFO] Loading configuration...
+[2025-12-12 01:47:18] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-12 01:47:18] [INFO] Initializing database...
+[2025-12-12 01:47:18] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-12 01:47:19] [INFO] Database connection established successfully
+[2025-12-12 01:47:19] [INFO] Database tables verified
+[2025-12-12 01:47:20] [INFO] LoginFrame initialized
+[2025-12-12 01:47:21] [INFO] Application UI launched successfully
+[2025-12-12 01:47:31] [INFO] User logged in: admin
+[2025-12-12 01:47:31] [INFO] User logged in successfully: admin
+[2025-12-12 01:47:31] [INFO] BackgroundDataLoader started
+[2025-12-12 01:47:33] [INFO] BackgroundDataLoader completed successfully
+[2025-12-12 01:47:34] [INFO] AutoRefreshThread initialized with interval: 30000ms
+[2025-12-12 01:47:34] [INFO] AutoRefreshThread started
+[2025-12-12 01:47:34] [INFO] MembershipExpiryChecker initialized with interval: 60000ms
+[2025-12-12 01:47:34] [INFO] MembershipExpiryChecker started
+[2025-12-12 01:47:34] [INFO] MainDashboard initialized for user: admin
+[2025-12-12 01:49:21] [INFO] Member created successfully: tamim elsharif
