@@ -16,15 +16,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * UserDAO - Implements CRUD operations for User entity
- * Uses PreparedStatement for secure SQL execution
- */
+
 public class UserDAO {
 
-    // =========================================================================
-    // SQL QUERIES
-    // =========================================================================
+
 
     private static final String INSERT_USER =
             "INSERT INTO users (username, password, full_name, role, email, phone, is_active) " +
@@ -52,28 +47,16 @@ public class UserDAO {
     private static final String COUNT_USERS =
             "SELECT COUNT(*) FROM users";
 
-    // =========================================================================
-    // DATABASE CONNECTION
-    // =========================================================================
+
 
     private DatabaseConnection dbConnection;
 
-    /**
-     * Constructor - initializes database connection
-     */
+
     public UserDAO() {
         this.dbConnection = DatabaseConnection.getInstance();
     }
 
-    // =========================================================================
-    // CREATE OPERATION
-    // =========================================================================
 
-    /**
-     * Insert a new user into the database
-     * @param user User object to insert
-     * @return Generated ID of the new user, or -1 if failed
-     */
     public int insert(User user) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -112,14 +95,7 @@ public class UserDAO {
         return -1;
     }
 
-    // =========================================================================
-    // READ OPERATIONS
-    // =========================================================================
 
-    /**
-     * Get all users from the database
-     * @return List of all users
-     */
     public List<User> findAll() {
         List<User> users = new ArrayList<>();
         Connection conn = null;
@@ -146,11 +122,7 @@ public class UserDAO {
         return users;
     }
 
-    /**
-     * Find user by ID
-     * @param id User ID
-     * @return User object or null if not found
-     */
+
     public User findById(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -175,11 +147,7 @@ public class UserDAO {
         return null;
     }
 
-    /**
-     * Find user by username
-     * @param username Username
-     * @return User object or null if not found
-     */
+
     public User findByUsername(String username) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -204,15 +172,7 @@ public class UserDAO {
         return null;
     }
 
-    // =========================================================================
-    // UPDATE OPERATION
-    // =========================================================================
 
-    /**
-     * Update an existing user
-     * @param user User object with updated data
-     * @return true if update successful
-     */
     public boolean update(User user) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -246,15 +206,7 @@ public class UserDAO {
         return false;
     }
 
-    // =========================================================================
-    // DELETE OPERATION
-    // =========================================================================
 
-    /**
-     * Delete a user from the database
-     * @param id User ID to delete
-     * @return true if deletion successful
-     */
     public boolean delete(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -280,16 +232,7 @@ public class UserDAO {
         return false;
     }
 
-    // =========================================================================
-    // AUTHENTICATION
-    // =========================================================================
 
-    /**
-     * Authenticate user with username and password
-     * @param username Username
-     * @param password Password
-     * @return User object if authentication successful, null otherwise
-     */
     public User authenticate(String username, String password) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -317,14 +260,7 @@ public class UserDAO {
         return null;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Get total count of users
-     * @return Total number of users
-     */
     public int count() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -348,21 +284,12 @@ public class UserDAO {
         return 0;
     }
 
-    /**
-     * Check if username already exists
-     * @param username Username to check
-     * @return true if username exists
-     */
+
     public boolean usernameExists(String username) {
         return findByUsername(username) != null;
     }
 
-    /**
-     * Map ResultSet to User object
-     * @param rs ResultSet from query
-     * @return User object
-     * @throws SQLException if mapping fails
-     */
+
     private User mapResultSetToUser(ResultSet rs) throws SQLException {
         User user = new User();
         user.setId(rs.getInt("id"));
@@ -388,11 +315,7 @@ public class UserDAO {
         return user;
     }
 
-    /**
-     * Close database resources
-     * @param rs ResultSet to close
-     * @param pstmt PreparedStatement to close
-     */
+
     private void closeResources(ResultSet rs, PreparedStatement pstmt) {
         try {
             if (rs != null) rs.close();

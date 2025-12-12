@@ -9,15 +9,10 @@ package gym.model;
 
 import java.time.LocalDateTime;
 
-/**
- * User entity class - represents staff and administrators in the system
- * Implements proper encapsulation with getters and setters
- */
+
 public class User {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
+
 
     private int id;                          // Primary key
     private String username;                  // Unique username for login
@@ -30,13 +25,7 @@ public class User {
     private LocalDateTime createdAt;          // Creation timestamp
     private LocalDateTime updatedAt;          // Last update timestamp
 
-    // =========================================================================
-    // CONSTRUCTORS
-    // =========================================================================
 
-    /**
-     * Default constructor
-     */
     public User() {
         this.isActive = true;
         this.role = "staff";
@@ -44,14 +33,7 @@ public class User {
         this.updatedAt = LocalDateTime.now();
     }
 
-    /**
-     * Parameterized constructor for creating new users
-     *
-     * @param username  The unique username
-     * @param password  The password
-     * @param fullName  The full name
-     * @param role      The role (admin/manager/staff)
-     */
+
     public User(String username, String password, String fullName, String role) {
         this();
         this.username = username;
@@ -60,9 +42,7 @@ public class User {
         this.role = role;
     }
 
-    /**
-     * Full constructor with all fields
-     */
+
     public User(int id, String username, String password, String fullName,
                 String role, String email, String phone, boolean isActive,
                 LocalDateTime createdAt, LocalDateTime updatedAt) {
@@ -78,9 +58,7 @@ public class User {
         this.updatedAt = updatedAt;
     }
 
-    // =========================================================================
-    // GETTERS AND SETTERS
-    // =========================================================================
+
 
     public int getId() {
         return id;
@@ -162,22 +140,12 @@ public class User {
         this.updatedAt = updatedAt;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Check if user has admin privileges
-     * @return true if user is an admin
-     */
     public boolean isAdmin() {
         return "admin".equalsIgnoreCase(this.role);
     }
 
-    /**
-     * Check if user has manager privileges
-     * @return true if user is a manager or admin
-     */
+
     public boolean isManager() {
         return "manager".equalsIgnoreCase(this.role) || isAdmin();
     }

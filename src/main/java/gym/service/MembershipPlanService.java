@@ -17,32 +17,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * MembershipPlanService - Handles membership plan business logic
- * Uses ArrayList and HashMap (Collections Framework)
- */
+
 public class MembershipPlanService {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
+
 
     private MembershipPlanDAO planDAO;
 
-    // Cache using ArrayList (Collections Framework)
     private ArrayList<MembershipPlan> planCache;
     private boolean cacheValid;
 
-    // Plan lookup map using HashMap (Collections Framework)
     private HashMap<Integer, MembershipPlan> planLookupMap;
 
-    // =========================================================================
-    // CONSTRUCTOR
-    // =========================================================================
 
-    /**
-     * Constructor - initializes DAO and collections
-     */
     public MembershipPlanService() {
         this.planDAO = new MembershipPlanDAO();
         this.planCache = new ArrayList<>();
@@ -50,18 +37,9 @@ public class MembershipPlanService {
         this.cacheValid = false;
     }
 
-    // =========================================================================
-    // CRUD OPERATIONS
-    // =========================================================================
 
-    /**
-     * Create a new membership plan
-     * @param plan MembershipPlan object to create
-     * @return Generated plan ID, or -1 if failed
-     */
     public int createPlan(MembershipPlan plan) {
         try {
-            // Validate plan data
             String validationError = validatePlan(plan);
             if (validationError != null) {
                 LoggerUtil.warning("Plan validation failed: " + validationError);
@@ -83,10 +61,7 @@ public class MembershipPlanService {
         }
     }
 
-    /**
-     * Get all membership plans
-     * @return List of all plans
-     */
+
     public List<MembershipPlan> getAllPlans() {
         try {
             if (cacheValid && !planCache.isEmpty()) {
@@ -95,7 +70,6 @@ public class MembershipPlanService {
 
             List<MembershipPlan> plans = planDAO.findAll();
 
-            // Update cache and lookup map
             planCache.clear();
             planLookupMap.clear();
             planCache.addAll(plans);
@@ -112,10 +86,7 @@ public class MembershipPlanService {
         }
     }
 
-    /**
-     * Get active membership plans only
-     * @return List of active plans
-     */
+
     public List<MembershipPlan> getActivePlans() {
         try {
             return planDAO.findActive();
@@ -125,19 +96,13 @@ public class MembershipPlanService {
         }
     }
 
-    /**
-     * Get plan by ID (uses HashMap for fast lookup)
-     * @param id Plan ID
-     * @return MembershipPlan object or null
-     */
+
     public MembershipPlan getPlanById(int id) {
         try {
-            // Check lookup map first (HashMap)
             if (cacheValid && planLookupMap.containsKey(id)) {
                 return planLookupMap.get(id);
             }
 
-            // Load from database
             MembershipPlan plan = planDAO.findById(id);
             if (plan != null) {
                 planLookupMap.put(id, plan);
@@ -150,11 +115,7 @@ public class MembershipPlanService {
         }
     }
 
-    /**
-     * Update a membership plan
-     * @param plan MembershipPlan object with updated data
-     * @return true if update successful
-     */
+
     public boolean updatePlan(MembershipPlan plan) {
         try {
             String validationError = validatePlan(plan);
@@ -178,11 +139,7 @@ public class MembershipPlanService {
         }
     }
 
-    /**
-     * Delete a membership plan
-     * @param id Plan ID to delete
-     * @return true if deletion successful
-     */
+
     public boolean deletePlan(int id) {
         try {
             boolean success = planDAO.delete(id);
@@ -200,14 +157,7 @@ public class MembershipPlanService {
         }
     }
 
-    // =========================================================================
-    // PLAN ANALYSIS (Using Collections)
-    // =========================================================================
 
-    /**
-     * Get plans grouped by duration
-     * @return Map of duration (months) to list of plans
-     */
     public Map<Integer, List<MembershipPlan>> getPlansByDuration() {
         Map<Integer, List<MembershipPlan>> plansByDuration = new HashMap<>();
 
@@ -219,10 +169,7 @@ public class MembershipPlanService {
         return plansByDuration;
     }
 
-    /**
-     * Get plan statistics
-     * @return Map of statistics
-     */
+
     public Map<String, Object> getStatistics() {
         Map<String, Object> stats = new HashMap<>();
 
@@ -255,15 +202,7 @@ public class MembershipPlanService {
         return stats;
     }
 
-    // =========================================================================
-    // VALIDATION
-    // =========================================================================
 
-    /**
-     * Validate plan data
-     * @param plan Plan to validate
-     * @return Error message or null if valid
-     */
     private String validatePlan(MembershipPlan plan) {
         if (plan == null) {
             return "Plan cannot be null";
@@ -284,39 +223,25 @@ public class MembershipPlanService {
         return null;
     }
 
-    // =========================================================================
-    // CACHE MANAGEMENT
-    // =========================================================================
 
-    /**
-     * Invalidate cache
-     */
     public void invalidateCache() {
         planCache.clear();
         planLookupMap.clear();
         cacheValid = false;
     }
 
-    /**
-     * Refresh cache
-     */
+
     public void refreshCache() {
         invalidateCache();
         getAllPlans();
     }
 
-    /**
-     * Get total count
-     * @return Total number of plans
-     */
+
     public int getTotalCount() {
         return planDAO.count();
     }
 
-    /**
-     * Get active count
-     * @return Number of active plans
-     */
+
     public int getActiveCount() {
         return planDAO.countActive();
     }

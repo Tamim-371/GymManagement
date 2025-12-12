@@ -20,36 +20,21 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-/**
- * PaymentService - Handles payment business logic
- * Uses ArrayList, HashMap, and LinkedList (Collections Framework)
- */
+
 public class PaymentService {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
 
     private PaymentDAO paymentDAO;
 
-    // Cache using ArrayList
     private ArrayList<Payment> paymentCache;
     private boolean cacheValid;
 
-    // Recent payments queue using LinkedList
     private LinkedList<Payment> recentPaymentsQueue;
     private static final int MAX_RECENT_PAYMENTS = 20;
 
-    // Revenue statistics cache using HashMap
     private HashMap<String, Double> revenueCache;
 
-    // =========================================================================
-    // CONSTRUCTOR
-    // =========================================================================
 
-    /**
-     * Constructor - initializes DAO and collections
-     */
     public PaymentService() {
         this.paymentDAO = new PaymentDAO();
         this.paymentCache = new ArrayList<>();
@@ -58,15 +43,7 @@ public class PaymentService {
         this.cacheValid = false;
     }
 
-    // =========================================================================
-    // CRUD OPERATIONS
-    // =========================================================================
 
-    /**
-     * Create a new payment
-     * @param payment Payment object to create
-     * @return Generated payment ID, or -1 if failed
-     */
     public int createPayment(Payment payment) {
         try {
             String validationError = validatePayment(payment);
@@ -75,13 +52,11 @@ public class PaymentService {
                 return -1;
             }
 
-            // Generate receipt number
             payment.generateReceiptNumber();
 
             int id = paymentDAO.insert(payment);
 
             if (id > 0) {
-                // Add to recent payments queue
                 addToRecentPayments(payment);
                 invalidateCache();
                 LoggerUtil.info("Payment created: " + payment.getFormattedAmount() +
@@ -96,10 +71,7 @@ public class PaymentService {
         }
     }
 
-    /**
-     * Get all payments
-     * @return List of all payments
-     */
+
     public List<Payment> getAllPayments() {
         try {
             if (cacheValid && !paymentCache.isEmpty()) {
@@ -119,11 +91,7 @@ public class PaymentService {
         }
     }
 
-    /**
-     * Get payment by ID
-     * @param id Payment ID
-     * @return Payment object or null
-     */
+
     public Payment getPaymentById(int id) {
         try {
             return paymentDAO.findById(id);
@@ -133,11 +101,7 @@ public class PaymentService {
         }
     }
 
-    /**
-     * Get payments for a member
-     * @param memberId Member ID
-     * @return List of payments for the member
-     */
+
     public List<Payment> getPaymentsByMember(int memberId) {
         try {
             return paymentDAO.findByMemberId(memberId);
@@ -147,11 +111,7 @@ public class PaymentService {
         }
     }
 
-    /**
-     * Update a payment
-     * @param payment Payment object with updated data
-     * @return true if update successful
-     */
+
     public boolean updatePayment(Payment payment) {
         try {
             String validationError = validatePayment(payment);
@@ -175,11 +135,7 @@ public class PaymentService {
         }
     }
 
-    /**
-     * Delete a payment
-     * @param id Payment ID to delete
-     * @return true if deletion successful
-     */
+
     public boolean deletePayment(int id) {
         try {
             boolean success = paymentDAO.delete(id);
@@ -197,14 +153,7 @@ public class PaymentService {
         }
     }
 
-    // =========================================================================
-    // RECENT PAYMENTS (Using LinkedList)
-    // =========================================================================
 
-    /**
-     * Add payment to recent payments queue
-     * @param payment Payment to add
-     */
     private void addToRecentPayments(Payment payment) {
         recentPaymentsQueue.addFirst(payment);
         while (recentPaymentsQueue.size() > MAX_RECENT_PAYMENTS) {
@@ -212,19 +161,12 @@ public class PaymentService {
         }
     }
 
-    /**
-     * Get recent payments from queue
-     * @return List of recent payments
-     */
+
     public List<Payment> getRecentPaymentsFromQueue() {
         return new ArrayList<>(recentPaymentsQueue);
     }
 
-    /**
-     * Get recent payments from database
-     * @param limit Number of payments to retrieve
-     * @return List of recent payments
-     */
+
     public List<Payment> getRecentPayments(int limit) {
         try {
             return paymentDAO.findRecent(limit);
@@ -234,16 +176,7 @@ public class PaymentService {
         }
     }
 
-    // =========================================================================
-    // DATE RANGE QUERIES
-    // =========================================================================
 
-    /**
-     * Get payments within a date range
-     * @param startDate Start date
-     * @param endDate End date
-     * @return List of payments in the range
-     */
     public List<Payment> getPaymentsByDateRange(LocalDate startDate, LocalDate endDate) {
         try {
             return paymentDAO.findByDateRange(startDate.toString(), endDate.toString());
@@ -253,33 +186,20 @@ public class PaymentService {
         }
     }
 
-    /**
-     * Get today's payments
-     * @return List of today's payments
-     */
+
     public List<Payment> getTodaysPayments() {
         LocalDate today = LocalDate.now();
         return getPaymentsByDateRange(today, today);
     }
 
-    /**
-     * Get this month's payments
-     * @return List of this month's payments
-     */
+
     public List<Payment> getThisMonthsPayments() {
         LocalDate startOfMonth = LocalDate.now().withDayOfMonth(1);
         LocalDate today = LocalDate.now();
         return getPaymentsByDateRange(startOfMonth, today);
     }
 
-    // =========================================================================
-    // REVENUE STATISTICS (Using HashMap for caching)
-    // =========================================================================
 
-    /**
-     * Get total revenue
-     * @return Total revenue amount
-     */
     public double getTotalRevenue() {
         try {
             String cacheKey = "total";
@@ -297,12 +217,7 @@ public class PaymentService {
         }
     }
 
-    /**
-     * Get revenue for a date range
-     * @param startDate Start date
-     * @param endDate End date
-     * @return Revenue for the period
-     */
+
     public double getRevenueByDateRange(LocalDate startDate, LocalDate endDate) {
         try {
             String cacheKey = startDate.toString() + "_" + endDate.toString();
@@ -320,29 +235,20 @@ public class PaymentService {
         }
     }
 
-    /**
-     * Get today's revenue
-     * @return Today's revenue
-     */
+
     public double getTodaysRevenue() {
         LocalDate today = LocalDate.now();
         return getRevenueByDateRange(today, today);
     }
 
-    /**
-     * Get this month's revenue
-     * @return This month's revenue
-     */
+
     public double getThisMonthsRevenue() {
         LocalDate startOfMonth = LocalDate.now().withDayOfMonth(1);
         LocalDate today = LocalDate.now();
         return getRevenueByDateRange(startOfMonth, today);
     }
 
-    /**
-     * Get revenue breakdown by payment method
-     * @return Map of payment method to revenue
-     */
+
     public Map<String, Double> getRevenueByPaymentMethod() {
         Map<String, Double> breakdown = new HashMap<>();
 
@@ -356,10 +262,7 @@ public class PaymentService {
         return breakdown;
     }
 
-    /**
-     * Get payment statistics
-     * @return Map of statistics
-     */
+
     public Map<String, Object> getStatistics() {
         Map<String, Object> stats = new HashMap<>();
 
@@ -371,15 +274,7 @@ public class PaymentService {
         return stats;
     }
 
-    // =========================================================================
-    // VALIDATION
-    // =========================================================================
 
-    /**
-     * Validate payment data
-     * @param payment Payment to validate
-     * @return Error message or null if valid
-     */
     private String validatePayment(Payment payment) {
         if (payment == null) {
             return "Payment cannot be null";
@@ -396,31 +291,20 @@ public class PaymentService {
         return null;
     }
 
-    // =========================================================================
-    // CACHE MANAGEMENT
-    // =========================================================================
 
-    /**
-     * Invalidate cache
-     */
     public void invalidateCache() {
         paymentCache.clear();
         revenueCache.clear();
         cacheValid = false;
     }
 
-    /**
-     * Refresh cache
-     */
+
     public void refreshCache() {
         invalidateCache();
         getAllPayments();
     }
 
-    /**
-     * Get total count
-     * @return Total number of payments
-     */
+
     public int getTotalCount() {
         return paymentDAO.count();
     }

@@ -20,33 +20,22 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * CheckInService - Handles check-in/check-out business logic
- * Uses ArrayList and HashMap (Collections Framework)
- */
+
 public class CheckInService {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
+
 
     private CheckInDAO checkInDAO;
     private MemberDAO memberDAO;
 
-    // Currently checked-in members using HashMap (member ID -> CheckIn)
+
     private HashMap<Integer, CheckIn> currentlyCheckedIn;
 
-    // Today's check-ins cache using ArrayList
+
     private ArrayList<CheckIn> todaysCheckInsCache;
     private boolean cacheValid;
 
-    // =========================================================================
-    // CONSTRUCTOR
-    // =========================================================================
 
-    /**
-     * Constructor - initializes DAOs and collections
-     */
     public CheckInService() {
         this.checkInDAO = new CheckInDAO();
         this.memberDAO = new MemberDAO();
@@ -54,19 +43,11 @@ public class CheckInService {
         this.todaysCheckInsCache = new ArrayList<>();
         this.cacheValid = false;
 
-        // Initialize currently checked-in map
+
         loadCurrentlyCheckedIn();
     }
 
-    // =========================================================================
-    // CHECK-IN OPERATIONS
-    // =========================================================================
 
-    /**
-     * Check in a member
-     * @param memberId Member ID
-     * @return CheckIn record or null if failed
-     */
     public CheckIn checkIn(int memberId) {
         try {
             // Check if member exists and is active
@@ -86,20 +67,17 @@ public class CheckInService {
                 return null;
             }
 
-            // Check if already checked in
             if (isCheckedIn(memberId)) {
                 LoggerUtil.warning("Check-in failed: Member already checked in - " + memberId);
                 return null;
             }
 
-            // Create check-in record
             CheckIn checkIn = new CheckIn(memberId);
             int id = checkInDAO.insert(checkIn);
 
             if (id > 0) {
                 checkIn.setMemberName(member.getFullName());
 
-                // Add to currently checked-in map
                 currentlyCheckedIn.put(memberId, checkIn);
 
                 invalidateCache();
@@ -114,21 +92,15 @@ public class CheckInService {
         return null;
     }
 
-    /**
-     * Check out a member
-     * @param memberId Member ID
-     * @return Updated CheckIn record or null if failed
-     */
+
     public CheckIn checkOut(int memberId) {
         try {
-            // Find active check-in
             CheckIn activeCheckIn = getActiveCheckIn(memberId);
             if (activeCheckIn == null) {
                 LoggerUtil.warning("Check-out failed: No active check-in for member - " + memberId);
                 return null;
             }
 
-            // Perform check-out
             activeCheckIn.checkOut();
 
             boolean success = checkInDAO.checkOut(
@@ -138,7 +110,6 @@ public class CheckInService {
             );
 
             if (success) {
-                // Remove from currently checked-in map
                 currentlyCheckedIn.remove(memberId);
 
                 invalidateCache();
@@ -154,18 +125,12 @@ public class CheckInService {
         return null;
     }
 
-    /**
-     * Check if member is currently checked in
-     * @param memberId Member ID
-     * @return true if checked in
-     */
+
     public boolean isCheckedIn(int memberId) {
-        // Check HashMap first
         if (currentlyCheckedIn.containsKey(memberId)) {
             return true;
         }
 
-        // Verify with database
         CheckIn activeCheckIn = checkInDAO.findActiveCheckIn(memberId);
         if (activeCheckIn != null) {
             currentlyCheckedIn.put(memberId, activeCheckIn);
@@ -175,11 +140,7 @@ public class CheckInService {
         return false;
     }
 
-    /**
-     * Get active check-in for a member
-     * @param memberId Member ID
-     * @return Active CheckIn or null
-     */
+
     public CheckIn getActiveCheckIn(int memberId) {
         if (currentlyCheckedIn.containsKey(memberId)) {
             return currentlyCheckedIn.get(memberId);
@@ -193,14 +154,7 @@ public class CheckInService {
         return activeCheckIn;
     }
 
-    // =========================================================================
-    // QUERY OPERATIONS
-    // =========================================================================
 
-    /**
-     * Get all check-ins
-     * @return List of all check-ins
-     */
     public List<CheckIn> getAllCheckIns() {
         try {
             return checkInDAO.findAll();
@@ -210,10 +164,7 @@ public class CheckInService {
         }
     }
 
-    /**
-     * Get today's check-ins
-     * @return List of today's check-ins
-     */
+
     public List<CheckIn> getTodaysCheckIns() {
         try {
             if (cacheValid && !todaysCheckInsCache.isEmpty()) {
@@ -233,10 +184,7 @@ public class CheckInService {
         }
     }
 
-    /**
-     * Get currently checked-in members
-     * @return List of active check-ins
-     */
+
     public List<CheckIn> getCurrentlyCheckedIn() {
         try {
             return checkInDAO.findCurrentlyCheckedIn();
@@ -246,11 +194,7 @@ public class CheckInService {
         }
     }
 
-    /**
-     * Get check-ins for a member
-     * @param memberId Member ID
-     * @return List of check-ins
-     */
+
     public List<CheckIn> getCheckInsByMember(int memberId) {
         try {
             return checkInDAO.findByMemberId(memberId);
@@ -260,14 +204,7 @@ public class CheckInService {
         }
     }
 
-    // =========================================================================
-    // STATISTICS (Using HashMap)
-    // =========================================================================
 
-    /**
-     * Get check-in statistics
-     * @return Map of statistics
-     */
     public Map<String, Object> getStatistics() {
         Map<String, Object> stats = new HashMap<>();
 
@@ -275,7 +212,6 @@ public class CheckInService {
         stats.put("todaysCheckIns", checkInDAO.countTodaysCheckIns());
         stats.put("currentlyCheckedInMap", new HashMap<>(currentlyCheckedIn));
 
-        // Calculate average duration for today
         List<CheckIn> todaysCompletedCheckIns = getTodaysCheckIns().stream()
                 .filter(c -> c.getDurationMinutes() != null)
                 .collect(java.util.stream.Collectors.toList());
@@ -291,29 +227,17 @@ public class CheckInService {
         return stats;
     }
 
-    /**
-     * Get count of people currently in gym
-     * @return Number of people in gym
-     */
+
     public int getCurrentGymCount() {
         return checkInDAO.countCurrentlyCheckedIn();
     }
 
-    /**
-     * Get count of today's check-ins
-     * @return Number of check-ins today
-     */
+
     public int getTodaysCheckInCount() {
         return checkInDAO.countTodaysCheckIns();
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Load currently checked-in members into HashMap
-     */
     private void loadCurrentlyCheckedIn() {
         try {
             currentlyCheckedIn.clear();
@@ -327,11 +251,7 @@ public class CheckInService {
         }
     }
 
-    /**
-     * Delete a check-in record
-     * @param id CheckIn ID
-     * @return true if deletion successful
-     */
+
     public boolean deleteCheckIn(int id) {
         try {
             boolean success = checkInDAO.delete(id);
@@ -346,17 +266,13 @@ public class CheckInService {
         }
     }
 
-    /**
-     * Invalidate cache
-     */
+
     public void invalidateCache() {
         todaysCheckInsCache.clear();
         cacheValid = false;
     }
 
-    /**
-     * Refresh data
-     */
+
     public void refresh() {
         invalidateCache();
         loadCurrentlyCheckedIn();

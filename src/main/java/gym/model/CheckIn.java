@@ -11,15 +11,10 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
-/**
- * CheckIn entity class - represents gym visit logs
- * tracking when members enter and leave the facility
- */
+
 public class CheckIn {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
+
 
     private int id;                           // Primary key
     private int memberId;                     // Foreign key to members
@@ -28,33 +23,21 @@ public class CheckIn {
     private Integer durationMinutes;          // Duration of visit in minutes
     private String notes;                     // Additional notes
 
-    // Transient fields for display purposes (not persisted)
+
     private String memberName;                // Name of the member
 
-    // =========================================================================
-    // CONSTRUCTORS
-    // =========================================================================
 
-    /**
-     * Default constructor
-     */
     public CheckIn() {
         this.checkInTime = LocalDateTime.now();
     }
 
-    /**
-     * Constructor for new check-in
-     *
-     * @param memberId Member ID
-     */
+
     public CheckIn(int memberId) {
         this();
         this.memberId = memberId;
     }
 
-    /**
-     * Full constructor with all fields
-     */
+
     public CheckIn(int id, int memberId, LocalDateTime checkInTime,
                    LocalDateTime checkOutTime, Integer durationMinutes, String notes) {
         this.id = id;
@@ -65,9 +48,6 @@ public class CheckIn {
         this.notes = notes;
     }
 
-    // =========================================================================
-    // GETTERS AND SETTERS
-    // =========================================================================
 
     public int getId() {
         return id;
@@ -128,22 +108,12 @@ public class CheckIn {
         this.memberName = memberName;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Check if member is currently checked in (no check-out time)
-     * @return true if still checked in
-     */
     public boolean isCurrentlyCheckedIn() {
         return checkOutTime == null;
     }
 
-    /**
-     * Get formatted check-in time
-     * @return formatted time string
-     */
+
     public String getFormattedCheckInTime() {
         if (checkInTime != null) {
             return checkInTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
@@ -151,10 +121,7 @@ public class CheckIn {
         return "";
     }
 
-    /**
-     * Get formatted check-out time
-     * @return formatted time string or "Still In"
-     */
+
     public String getFormattedCheckOutTime() {
         if (checkOutTime != null) {
             return checkOutTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
@@ -162,10 +129,7 @@ public class CheckIn {
         return "Still In";
     }
 
-    /**
-     * Get formatted duration string
-     * @return duration in hours and minutes
-     */
+
     public String getFormattedDuration() {
         if (durationMinutes == null) {
             if (checkInTime != null && checkOutTime == null) {
@@ -178,11 +142,7 @@ public class CheckIn {
         return formatMinutes(durationMinutes);
     }
 
-    /**
-     * Format minutes as hours and minutes
-     * @param minutes total minutes
-     * @return formatted string
-     */
+
     private String formatMinutes(int minutes) {
         if (minutes < 60) {
             return minutes + " min";
@@ -195,9 +155,7 @@ public class CheckIn {
         return hours + " hr " + mins + " min";
     }
 
-    /**
-     * Perform check-out and calculate duration
-     */
+
     public void checkOut() {
         this.checkOutTime = LocalDateTime.now();
         if (checkInTime != null) {
@@ -205,10 +163,7 @@ public class CheckIn {
         }
     }
 
-    /**
-     * Get the date of this check-in (for grouping)
-     * @return date string
-     */
+
     public String getCheckInDate() {
         if (checkInTime != null) {
             return checkInTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));

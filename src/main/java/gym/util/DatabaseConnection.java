@@ -16,36 +16,21 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
-/**
- * DatabaseConnection - Manages SQLite database connections using Singleton pattern
- * Implements proper exception handling and resource management
- */
+
 public class DatabaseConnection {
 
-    // =========================================================================
-    // CONSTANTS AND INSTANCE VARIABLES
-    // =========================================================================
 
-    // Database configuration
     private static final String DB_FOLDER = "database";
     private static final String DB_NAME = "gym_database.db";
     private static final String DB_URL = "jdbc:sqlite:" + DB_FOLDER + "/" + DB_NAME;
     private static final String DRIVER_CLASS = "org.sqlite.JDBC";
 
-    // Singleton instance
     private static DatabaseConnection instance;
     private Connection connection;
 
-    // =========================================================================
-    // CONSTRUCTOR (Private for Singleton)
-    // =========================================================================
 
-    /**
-     * Private constructor - ensures single instance
-     */
     private DatabaseConnection() {
         try {
-            // Load SQLite JDBC driver
             Class.forName(DRIVER_CLASS);
             LoggerUtil.info("SQLite JDBC driver loaded successfully");
         } catch (ClassNotFoundException e) {
@@ -54,14 +39,7 @@ public class DatabaseConnection {
         }
     }
 
-    // =========================================================================
-    // SINGLETON ACCESS
-    // =========================================================================
 
-    /**
-     * Get the singleton instance of DatabaseConnection
-     * @return DatabaseConnection instance
-     */
     public static synchronized DatabaseConnection getInstance() {
         if (instance == null) {
             instance = new DatabaseConnection();
@@ -69,27 +47,14 @@ public class DatabaseConnection {
         return instance;
     }
 
-    // =========================================================================
-    // CONNECTION MANAGEMENT
-    // =========================================================================
 
-    /**
-     * Get database connection
-     * Creates new connection if none exists or if current one is closed
-     * @return Connection object
-     * @throws SQLException if connection fails
-     */
     public Connection getConnection() throws SQLException {
         try {
-            // Check if connection exists and is valid
             if (connection == null || connection.isClosed()) {
-                // Ensure database directory exists
                 createDatabaseDirectory();
 
-                // Create new connection
                 connection = DriverManager.getConnection(DB_URL);
 
-                // Enable foreign keys for SQLite
                 try (Statement stmt = connection.createStatement()) {
                     stmt.execute("PRAGMA foreign_keys = ON");
                 }
@@ -103,9 +68,7 @@ public class DatabaseConnection {
         return connection;
     }
 
-    /**
-     * Close the database connection
-     */
+
     public void closeConnection() {
         try {
             if (connection != null && !connection.isClosed()) {
@@ -119,10 +82,7 @@ public class DatabaseConnection {
         }
     }
 
-    /**
-     * Test if database connection is valid
-     * @return true if connection is valid
-     */
+
     public boolean testConnection() {
         try {
             Connection conn = getConnection();
@@ -133,13 +93,7 @@ public class DatabaseConnection {
         }
     }
 
-    // =========================================================================
-    // DATABASE INITIALIZATION
-    // =========================================================================
 
-    /**
-     * Create database directory if it doesn't exist
-     */
     private void createDatabaseDirectory() {
         File dbDir = new File(DB_FOLDER);
         if (!dbDir.exists()) {
@@ -149,11 +103,7 @@ public class DatabaseConnection {
         }
     }
 
-    /**
-     * Initialize database schema from SQL file
-     * @param schemaFilePath Path to the SQL schema file
-     * @return true if initialization successful
-     */
+
     public boolean initializeDatabase(String schemaFilePath) {
         File schemaFile = new File(schemaFilePath);
 
@@ -179,7 +129,6 @@ public class DatabaseConnection {
                 }
             }
 
-            // Execute SQL statements
             String[] statements = sql.toString().split(";");
             try (Statement stmt = conn.createStatement()) {
                 for (String statement : statements) {

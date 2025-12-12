@@ -17,15 +17,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * MemberDAO - Implements CRUD operations for Member entity
- * Uses PreparedStatement for secure SQL execution
- */
+
 public class MemberDAO {
 
-    // =========================================================================
-    // SQL QUERIES
-    // =========================================================================
 
     private static final String INSERT_MEMBER =
             "INSERT INTO members (first_name, last_name, email, phone, address, date_of_birth, " +
@@ -102,28 +96,16 @@ public class MemberDAO {
     private static final String UPDATE_MEMBER_STATUS =
             "UPDATE members SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?";
 
-    // =========================================================================
-    // DATABASE CONNECTION
-    // =========================================================================
+
 
     private DatabaseConnection dbConnection;
 
-    /**
-     * Constructor - initializes database connection
-     */
+
     public MemberDAO() {
         this.dbConnection = DatabaseConnection.getInstance();
     }
 
-    // =========================================================================
-    // CREATE OPERATION
-    // =========================================================================
 
-    /**
-     * Insert a new member into the database
-     * @param member Member object to insert
-     * @return Generated ID of the new member, or -1 if failed
-     */
     public int insert(Member member) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -178,14 +160,7 @@ public class MemberDAO {
         return -1;
     }
 
-    // =========================================================================
-    // READ OPERATIONS
-    // =========================================================================
 
-    /**
-     * Get all members from the database
-     * @return List of all members
-     */
     public List<Member> findAll() {
         List<Member> members = new ArrayList<>();
         Connection conn = null;
@@ -212,11 +187,7 @@ public class MemberDAO {
         return members;
     }
 
-    /**
-     * Find member by ID
-     * @param id Member ID
-     * @return Member object or null if not found
-     */
+
     public Member findById(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -241,11 +212,7 @@ public class MemberDAO {
         return null;
     }
 
-    /**
-     * Find members by status
-     * @param status Member status (active, inactive, expired, frozen)
-     * @return List of members with specified status
-     */
+
     public List<Member> findByStatus(String status) {
         List<Member> members = new ArrayList<>();
         Connection conn = null;
@@ -271,11 +238,7 @@ public class MemberDAO {
         return members;
     }
 
-    /**
-     * Search members by keyword
-     * @param keyword Search keyword
-     * @return List of matching members
-     */
+
     public List<Member> search(String keyword) {
         List<Member> members = new ArrayList<>();
         Connection conn = null;
@@ -305,10 +268,7 @@ public class MemberDAO {
         return members;
     }
 
-    /**
-     * Get members with expiring memberships (within 7 days)
-     * @return List of members with expiring memberships
-     */
+
     public List<Member> findExpiringMembers() {
         List<Member> members = new ArrayList<>();
         Connection conn = null;
@@ -333,10 +293,7 @@ public class MemberDAO {
         return members;
     }
 
-    /**
-     * Get members with expired memberships
-     * @return List of members with expired memberships
-     */
+
     public List<Member> findExpiredMembers() {
         List<Member> members = new ArrayList<>();
         Connection conn = null;
@@ -361,15 +318,7 @@ public class MemberDAO {
         return members;
     }
 
-    // =========================================================================
-    // UPDATE OPERATION
-    // =========================================================================
 
-    /**
-     * Update an existing member
-     * @param member Member object with updated data
-     * @return true if update successful
-     */
     public boolean update(Member member) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -417,12 +366,7 @@ public class MemberDAO {
         return false;
     }
 
-    /**
-     * Update member status only
-     * @param memberId Member ID
-     * @param status New status
-     * @return true if update successful
-     */
+
     public boolean updateStatus(int memberId, String status) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -449,15 +393,7 @@ public class MemberDAO {
         return false;
     }
 
-    // =========================================================================
-    // DELETE OPERATION
-    // =========================================================================
 
-    /**
-     * Delete a member from the database
-     * @param id Member ID to delete
-     * @return true if deletion successful
-     */
     public boolean delete(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -483,14 +419,7 @@ public class MemberDAO {
         return false;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Get total count of members
-     * @return Total number of members
-     */
     public int count() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -514,10 +443,7 @@ public class MemberDAO {
         return 0;
     }
 
-    /**
-     * Get count of active members
-     * @return Number of active members
-     */
+
     public int countActive() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -541,12 +467,7 @@ public class MemberDAO {
         return 0;
     }
 
-    /**
-     * Map ResultSet to Member object
-     * @param rs ResultSet from query
-     * @return Member object
-     * @throws SQLException if mapping fails
-     */
+
     private Member mapResultSetToMember(ResultSet rs) throws SQLException {
         Member member = new Member();
         member.setId(rs.getInt("id"));
@@ -602,11 +523,7 @@ public class MemberDAO {
         return member;
     }
 
-    /**
-     * Close database resources
-     * @param rs ResultSet to close
-     * @param pstmt PreparedStatement to close
-     */
+
     private void closeResources(ResultSet rs, PreparedStatement pstmt) {
         try {
             if (rs != null) rs.close();

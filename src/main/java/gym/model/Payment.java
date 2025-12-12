@@ -10,15 +10,9 @@ package gym.model;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/**
- * Payment entity class - represents financial transactions
- * including membership payments and other fees
- */
+
 public class Payment {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
 
     private int id;                           // Primary key
     private int memberId;                     // Foreign key to members
@@ -32,17 +26,11 @@ public class Payment {
     private Integer processedBy;              // User ID who processed the payment
     private LocalDateTime createdAt;          // Creation timestamp
 
-    // Transient fields for display purposes (not persisted)
+
     private String memberName;                // Name of the member
     private String processedByName;           // Name of the user who processed
 
-    // =========================================================================
-    // CONSTRUCTORS
-    // =========================================================================
 
-    /**
-     * Default constructor
-     */
     public Payment() {
         this.status = "completed";
         this.paymentMethod = "cash";
@@ -50,14 +38,7 @@ public class Payment {
         this.createdAt = LocalDateTime.now();
     }
 
-    /**
-     * Parameterized constructor for creating new payments
-     *
-     * @param memberId      Member ID
-     * @param amount        Payment amount
-     * @param paymentMethod Payment method
-     * @param description   Payment description
-     */
+
     public Payment(int memberId, double amount, String paymentMethod, String description) {
         this();
         this.memberId = memberId;
@@ -66,9 +47,7 @@ public class Payment {
         this.description = description;
     }
 
-    /**
-     * Full constructor with all fields
-     */
+
     public Payment(int id, int memberId, double amount, LocalDateTime paymentDate,
                    String paymentMethod, String transactionId, String description,
                    String receiptNumber, String status, Integer processedBy,
@@ -86,9 +65,7 @@ public class Payment {
         this.createdAt = createdAt;
     }
 
-    // =========================================================================
-    // GETTERS AND SETTERS
-    // =========================================================================
+
 
     public int getId() {
         return id;
@@ -194,22 +171,12 @@ public class Payment {
         this.processedByName = processedByName;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Get formatted amount string
-     * @return formatted amount with currency symbol
-     */
     public String getFormattedAmount() {
         return String.format("$%.2f", amount);
     }
 
-    /**
-     * Get formatted payment date
-     * @return formatted date string
-     */
+
     public String getFormattedPaymentDate() {
         if (paymentDate != null) {
             return paymentDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
@@ -217,10 +184,7 @@ public class Payment {
         return "";
     }
 
-    /**
-     * Get display-friendly payment method
-     * @return formatted payment method string
-     */
+
     public String getPaymentMethodDisplay() {
         if (paymentMethod == null) {
             return "Cash";
@@ -240,34 +204,22 @@ public class Payment {
         }
     }
 
-    /**
-     * Check if payment is completed
-     * @return true if status is completed
-     */
+
     public boolean isCompleted() {
         return "completed".equalsIgnoreCase(this.status);
     }
 
-    /**
-     * Check if payment is pending
-     * @return true if status is pending
-     */
+
     public boolean isPending() {
         return "pending".equalsIgnoreCase(this.status);
     }
 
-    /**
-     * Check if payment was refunded
-     * @return true if status is refunded
-     */
+
     public boolean isRefunded() {
         return "refunded".equalsIgnoreCase(this.status);
     }
 
-    /**
-     * Generate a receipt number if not set
-     * @return generated receipt number
-     */
+
     public String generateReceiptNumber() {
         if (receiptNumber == null || receiptNumber.isEmpty()) {
             String dateStr = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));

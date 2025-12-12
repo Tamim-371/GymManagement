@@ -109,3 +109,220 @@
 [2025-12-12 01:47:34] [INFO] MembershipExpiryChecker started
 [2025-12-12 01:47:34] [INFO] MainDashboard initialized for user: admin
 [2025-12-12 01:49:21] [INFO] Member created successfully: tamim elsharif
+[2025-12-12 02:06:28] [INFO] ========================================
+[2025-12-12 02:06:28] [INFO] Gym Management System Shutdown
+[2025-12-12 02:06:28] [INFO] Date: 2025-12-12 02:06:28
+[2025-12-12 02:06:28] [INFO] ========================================
+[2025-12-12 02:06:28] [INFO] Database connection closed successfully
+[2025-12-12 02:06:31] [INFO] ========================================
+[2025-12-12 02:06:31] [INFO] Gym Management System Started
+[2025-12-12 02:06:31] [INFO] Version: 1.0.0
+[2025-12-12 02:06:31] [INFO] Date: 2025-12-12
+[2025-12-12 02:06:31] [INFO] ========================================
+[2025-12-12 02:06:31] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-12 02:06:31] [INFO] Loading configuration...
+[2025-12-12 02:06:31] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-12 02:06:31] [INFO] Initializing database...
+[2025-12-12 02:06:31] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-12 02:06:32] [INFO] Database connection established successfully
+[2025-12-12 02:06:32] [INFO] Database tables verified
+[2025-12-12 02:06:33] [INFO] LoginFrame initialized
+[2025-12-12 02:06:34] [INFO] Application UI launched successfully
+[2025-12-12 02:06:46] [INFO] User logged in: admin
+[2025-12-12 02:06:46] [INFO] User logged in successfully: admin
+[2025-12-12 02:06:46] [INFO] BackgroundDataLoader started
+[2025-12-12 02:06:48] [INFO] BackgroundDataLoader completed successfully
+[2025-12-12 02:06:48] [INFO] AutoRefreshThread initialized with interval: 30000ms
+[2025-12-12 02:06:48] [INFO] AutoRefreshThread started
+[2025-12-12 02:06:48] [INFO] MembershipExpiryChecker initialized with interval: 60000ms
+[2025-12-12 02:06:48] [INFO] MembershipExpiryChecker started
+[2025-12-12 02:06:48] [INFO] MainDashboard initialized for user: admin
+[2025-12-12 22:47:36] [INFO] Trainer deleted: ID 8
+[2025-12-12 22:47:43] [INFO] Dashboard data refreshed
+[2025-12-12 22:47:44] [INFO] Dashboard data refreshed
+[2025-12-12 22:51:09] [INFO] ========================================
+[2025-12-12 22:51:09] [INFO] Gym Management System Shutdown
+[2025-12-12 22:51:09] [INFO] Date: 2025-12-12 22:51:09
+[2025-12-12 22:51:09] [INFO] ========================================
+[2025-12-12 22:51:09] [INFO] Database connection closed successfully
+[2025-12-12 22:51:46] [INFO] ========================================
+[2025-12-12 22:51:46] [INFO] Gym Management System Started
+[2025-12-12 22:51:46] [INFO] Version: 1.0.0
+[2025-12-12 22:51:46] [INFO] Date: 2025-12-12
+[2025-12-12 22:51:46] [INFO] ========================================
+[2025-12-12 22:51:46] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-12 22:51:46] [INFO] Loading configuration...
+[2025-12-12 22:51:46] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-12 22:51:46] [INFO] Initializing database...
+[2025-12-12 22:51:46] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-12 22:51:47] [INFO] Database connection established successfully
+[2025-12-12 22:51:47] [INFO] Database tables verified
+[2025-12-12 22:51:49] [INFO] LoginFrame initialized
+[2025-12-12 22:51:49] [INFO] Application UI launched successfully
+[2025-12-12 22:52:00] [INFO] User logged in: admin
+[2025-12-12 22:52:00] [INFO] User logged in successfully: admin
+[2025-12-12 22:52:00] [INFO] BackgroundDataLoader started
+[2025-12-12 22:52:02] [INFO] BackgroundDataLoader completed successfully
+[2025-12-12 22:52:02] [INFO] AutoRefreshThread initialized with interval: 30000ms
+[2025-12-12 22:52:02] [INFO] AutoRefreshThread started
+[2025-12-12 22:52:02] [INFO] MembershipExpiryChecker initialized with interval: 60000ms
+[2025-12-12 22:52:02] [INFO] MembershipExpiryChecker started
+[2025-12-12 22:52:02] [INFO] MainDashboard initialized for user: admin
+[2025-12-12 22:52:17] [INFO] ========================================
+[2025-12-12 22:52:17] [INFO] Gym Management System Shutdown
+[2025-12-12 22:52:17] [INFO] Date: 2025-12-12 22:52:17
+[2025-12-12 22:52:17] [INFO] ========================================
+[2025-12-12 22:52:17] [INFO] Database connection closed successfully
+[2025-12-12 23:02:25] [INFO] ========================================
+[2025-12-12 23:02:25] [INFO] Gym Management System Started
+[2025-12-12 23:02:25] [INFO] Version: 1.0.0
+[2025-12-12 23:02:25] [INFO] Date: 2025-12-12
+[2025-12-12 23:02:25] [INFO] ========================================
+[2025-12-12 23:02:26] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-12 23:02:26] [INFO] Loading configuration...
+[2025-12-12 23:02:26] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-12 23:02:26] [INFO] Initializing database...
+[2025-12-12 23:02:26] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-12 23:02:26] [INFO] Database connection established successfully
+[2025-12-12 23:02:26] [INFO] Database tables verified
+[2025-12-12 23:02:28] [INFO] LoginFrame initialized
+[2025-12-12 23:02:28] [INFO] Application UI launched successfully
+[2025-12-12 23:02:36] [INFO] User logged in: admin
+[2025-12-12 23:02:36] [INFO] User logged in successfully: admin
+[2025-12-12 23:02:36] [INFO] BackgroundDataLoader started
+[2025-12-12 23:02:38] [INFO] BackgroundDataLoader completed successfully
+[2025-12-12 23:02:39] [INFO] AutoRefreshThread initialized with interval: 30000ms
+[2025-12-12 23:02:39] [INFO] AutoRefreshThread started
+[2025-12-12 23:02:39] [INFO] MembershipExpiryChecker initialized with interval: 60000ms
+[2025-12-12 23:02:39] [INFO] MembershipExpiryChecker started
+[2025-12-12 23:02:39] [INFO] MainDashboard initialized for user: admin
+[2025-12-12 23:04:43] [INFO] ========================================
+[2025-12-12 23:04:43] [INFO] Gym Management System Shutdown
+[2025-12-12 23:04:43] [INFO] Date: 2025-12-12 23:04:43
+[2025-12-12 23:04:43] [INFO] ========================================
+[2025-12-12 23:04:43] [INFO] Database connection closed successfully
+[2025-12-12 23:17:30] [INFO] ========================================
+[2025-12-12 23:17:30] [INFO] Gym Management System Started
+[2025-12-12 23:17:30] [INFO] Version: 1.0.0
+[2025-12-12 23:17:30] [INFO] Date: 2025-12-12
+[2025-12-12 23:17:30] [INFO] ========================================
+[2025-12-12 23:17:30] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-12 23:17:30] [INFO] Loading configuration...
+[2025-12-12 23:17:30] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-12 23:17:30] [INFO] Initializing database...
+[2025-12-12 23:17:30] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-12 23:17:30] [INFO] Database connection established successfully
+[2025-12-12 23:17:30] [INFO] Database tables verified
+[2025-12-12 23:17:32] [INFO] LoginFrame initialized
+[2025-12-12 23:17:32] [INFO] Application UI launched successfully
+[2025-12-12 23:17:39] [INFO] User logged in: admin
+[2025-12-12 23:17:39] [INFO] User logged in successfully: admin
+[2025-12-12 23:17:39] [INFO] BackgroundDataLoader started
+[2025-12-12 23:17:41] [INFO] BackgroundDataLoader completed successfully
+[2025-12-12 23:17:42] [INFO] AutoRefreshThread initialized with interval: 30000ms
+[2025-12-12 23:17:42] [INFO] AutoRefreshThread started
+[2025-12-12 23:17:42] [INFO] MembershipExpiryChecker initialized with interval: 60000ms
+[2025-12-12 23:17:42] [INFO] MembershipExpiryChecker started
+[2025-12-12 23:17:42] [INFO] MainDashboard initialized for user: admin
+[2025-12-12 23:17:47] [INFO] Dashboard data refreshed
+[2025-12-12 23:17:48] [INFO] Dashboard data refreshed
+[2025-12-12 23:18:04] [INFO] Member deleted successfully: ID 5
+[2025-12-12 23:18:20] [INFO] Member deleted successfully: ID 15
+[2025-12-12 23:18:25] [INFO] Member deleted successfully: ID 14
+[2025-12-12 23:18:31] [INFO] Member deleted successfully: ID 12
+[2025-12-12 23:18:36] [INFO] Member deleted successfully: ID 13
+[2025-12-12 23:18:42] [INFO] Member deleted successfully: ID 10
+[2025-12-12 23:18:47] [INFO] Member deleted successfully: ID 9
+[2025-12-12 23:18:52] [INFO] Member deleted successfully: ID 4
+[2025-12-12 23:18:57] [INFO] Member deleted successfully: ID 6
+[2025-12-12 23:19:02] [INFO] Member deleted successfully: ID 11
+[2025-12-12 23:19:06] [INFO] Member deleted successfully: ID 8
+[2025-12-12 23:19:11] [INFO] Member deleted successfully: ID 7
+[2025-12-12 23:19:16] [INFO] Member deleted successfully: ID 3
+[2025-12-12 23:19:21] [INFO] Member deleted successfully: ID 2
+[2025-12-12 23:19:26] [INFO] Member deleted successfully: ID 1
+[2025-12-12 23:19:39] [INFO] Trainer deleted: ID 7
+[2025-12-12 23:19:44] [INFO] Trainer deleted: ID 6
+[2025-12-12 23:19:49] [INFO] Trainer deleted: ID 5
+[2025-12-12 23:19:54] [INFO] Trainer deleted: ID 4
+[2025-12-12 23:19:58] [INFO] Trainer deleted: ID 3
+[2025-12-12 23:20:03] [INFO] Trainer deleted: ID 2
+[2025-12-12 23:20:14] [INFO] Trainer updated: Mike Johnson
+[2025-12-12 23:21:01] [INFO] Trainer updated: Muhammed Khaled
+[2025-12-12 23:21:45] [ERROR] Failed to insert trainer: [SQLITE_CONSTRAINT_UNIQUE] A UNIQUE constraint failed (UNIQUE constraint failed: trainers.email)
+[2025-12-12 23:21:50] [ERROR] Failed to insert trainer: [SQLITE_CONSTRAINT_UNIQUE] A UNIQUE constraint failed (UNIQUE constraint failed: trainers.email)
+[2025-12-12 23:22:05] [INFO] Dashboard data refreshed
+[2025-12-12 23:22:06] [INFO] Dashboard data refreshed
+[2025-12-12 23:22:08] [ERROR] Failed to insert trainer: [SQLITE_CONSTRAINT_UNIQUE] A UNIQUE constraint failed (UNIQUE constraint failed: trainers.email)
+[2025-12-12 23:22:51] [INFO] ========================================
+[2025-12-12 23:22:51] [INFO] Gym Management System Shutdown
+[2025-12-12 23:22:51] [INFO] Date: 2025-12-12 23:22:51
+[2025-12-12 23:22:51] [INFO] ========================================
+[2025-12-12 23:22:51] [INFO] Database connection closed successfully
+[2025-12-12 23:22:59] [INFO] ========================================
+[2025-12-12 23:22:59] [INFO] Gym Management System Started
+[2025-12-12 23:22:59] [INFO] Version: 1.0.0
+[2025-12-12 23:22:59] [INFO] Date: 2025-12-12
+[2025-12-12 23:22:59] [INFO] ========================================
+[2025-12-12 23:23:00] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-12 23:23:00] [INFO] Loading configuration...
+[2025-12-12 23:23:00] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-12 23:23:00] [INFO] Initializing database...
+[2025-12-12 23:23:00] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-12 23:23:00] [INFO] Database connection established successfully
+[2025-12-12 23:23:00] [INFO] Database tables verified
+[2025-12-12 23:23:02] [INFO] LoginFrame initialized
+[2025-12-12 23:23:02] [INFO] Application UI launched successfully
+[2025-12-12 23:23:08] [INFO] User logged in: admin
+[2025-12-12 23:23:08] [INFO] User logged in successfully: admin
+[2025-12-12 23:23:08] [INFO] BackgroundDataLoader started
+[2025-12-12 23:23:10] [INFO] BackgroundDataLoader completed successfully
+[2025-12-12 23:23:10] [INFO] AutoRefreshThread initialized with interval: 30000ms
+[2025-12-12 23:23:10] [INFO] AutoRefreshThread started
+[2025-12-12 23:23:10] [INFO] MembershipExpiryChecker initialized with interval: 60000ms
+[2025-12-12 23:23:10] [INFO] MembershipExpiryChecker started
+[2025-12-12 23:23:10] [INFO] MainDashboard initialized for user: admin
+[2025-12-12 23:24:55] [INFO] Trainer created: xqc yeeet
+[2025-12-12 23:25:54] [INFO] ========================================
+[2025-12-12 23:25:54] [INFO] Gym Management System Shutdown
+[2025-12-12 23:25:54] [INFO] Date: 2025-12-12 23:25:54
+[2025-12-12 23:25:54] [INFO] ========================================
+[2025-12-12 23:25:54] [INFO] Database connection closed successfully
+[2025-12-12 23:29:06] [INFO] ========================================
+[2025-12-12 23:29:06] [INFO] Gym Management System Started
+[2025-12-12 23:29:06] [INFO] Version: 1.0.0
+[2025-12-12 23:29:06] [INFO] Date: 2025-12-12
+[2025-12-12 23:29:06] [INFO] ========================================
+[2025-12-12 23:29:06] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-12 23:29:06] [INFO] Loading configuration...
+[2025-12-12 23:29:06] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-12 23:29:06] [INFO] Initializing database...
+[2025-12-12 23:29:06] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-12 23:29:06] [INFO] Database connection established successfully
+[2025-12-12 23:29:06] [INFO] Database tables verified
+[2025-12-12 23:29:08] [INFO] LoginFrame initialized
+[2025-12-12 23:29:08] [INFO] Application UI launched successfully
+[2025-12-12 23:29:12] [INFO] ========================================
+[2025-12-12 23:29:12] [INFO] Gym Management System Shutdown
+[2025-12-12 23:29:12] [INFO] Date: 2025-12-12 23:29:12
+[2025-12-12 23:29:12] [INFO] ========================================
+[2025-12-12 23:29:12] [INFO] Database connection closed successfully
+[2025-12-12 23:30:11] [INFO] ========================================
+[2025-12-12 23:30:11] [INFO] Gym Management System Started
+[2025-12-12 23:30:11] [INFO] Version: 1.0.0
+[2025-12-12 23:30:11] [INFO] Date: 2025-12-12
+[2025-12-12 23:30:11] [INFO] ========================================
+[2025-12-12 23:30:11] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-12 23:30:11] [INFO] Loading configuration...
+[2025-12-12 23:30:11] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-12 23:30:11] [INFO] Initializing database...
+[2025-12-12 23:30:11] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-12 23:30:12] [INFO] Database connection established successfully
+[2025-12-12 23:30:12] [INFO] Database tables verified
+[2025-12-12 23:30:13] [INFO] LoginFrame initialized
+[2025-12-12 23:30:13] [INFO] Application UI launched successfully
+[2025-12-12 23:30:16] [INFO] ========================================
+[2025-12-12 23:30:16] [INFO] Gym Management System Shutdown
+[2025-12-12 23:30:16] [INFO] Date: 2025-12-12 23:30:16
+[2025-12-12 23:30:16] [INFO] ========================================
+[2025-12-12 23:30:16] [INFO] Database connection closed successfully

@@ -1,0 +1,35 @@
+[2025-12-13 00:47:18] [INFO] ========================================
+[2025-12-13 00:47:18] [INFO] Gym Management System Started
+[2025-12-13 00:47:18] [INFO] Version: 1.0.0
+[2025-12-13 00:47:18] [INFO] Date: 2025-12-13
+[2025-12-13 00:47:18] [INFO] ========================================
+[2025-12-13 00:47:18] [INFO] Look and feel set to: com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+[2025-12-13 00:47:18] [INFO] Loading configuration...
+[2025-12-13 00:47:18] [INFO] Configuration loaded successfully from: config/app.properties
+[2025-12-13 00:47:18] [INFO] Initializing database...
+[2025-12-13 00:47:18] [INFO] SQLite JDBC driver loaded successfully
+[2025-12-13 00:47:19] [INFO] Database connection established successfully
+[2025-12-13 00:47:19] [INFO] Database tables verified
+[2025-12-13 00:47:21] [INFO] LoginFrame initialized
+[2025-12-13 00:47:21] [INFO] Application UI launched successfully
+[2025-12-13 00:47:31] [INFO] User logged in: admin
+[2025-12-13 00:47:31] [INFO] User logged in successfully: admin
+[2025-12-13 00:47:31] [INFO] BackgroundDataLoader started
+[2025-12-13 00:47:33] [INFO] BackgroundDataLoader completed successfully
+[2025-12-13 00:47:33] [INFO] AutoRefreshThread initialized with interval: 30000ms
+[2025-12-13 00:47:33] [INFO] AutoRefreshThread started
+[2025-12-13 00:47:33] [INFO] MembershipExpiryChecker initialized with interval: 60000ms
+[2025-12-13 00:47:33] [INFO] MembershipExpiryChecker started
+[2025-12-13 00:47:33] [INFO] MainDashboard initialized for user: admin
+[2025-12-13 00:47:47] [INFO] Member checked in: tamim elsharif
+[2025-12-13 00:50:06] [INFO] Member created successfully: ishow speed
+[2025-12-13 00:50:20] [INFO] Member checked in: ishow speed
+[2025-12-13 00:51:04] [INFO] Payment created: $19.99 for member 16
+[2025-12-13 00:51:19] [INFO] Export directory created: exports
+[2025-12-13 00:51:19] [INFO] Members exported to CSV: exports/members_export_2025-12-13_00-51-19.csv (2 records)
+[2025-12-13 00:51:19] [INFO] Members exported to CSV: exports/members_export_2025-12-13_00-51-19.csv
+[2025-12-13 00:51:28] [INFO] ========================================
+[2025-12-13 00:51:28] [INFO] Gym Management System Shutdown
+[2025-12-13 00:51:28] [INFO] Date: 2025-12-13 00:51:28
+[2025-12-13 00:51:28] [INFO] ========================================
+[2025-12-13 00:51:28] [INFO] Database connection closed successfully

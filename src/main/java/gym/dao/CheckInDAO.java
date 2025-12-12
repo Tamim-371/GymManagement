@@ -16,15 +16,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * CheckInDAO - Implements CRUD operations for CheckIn entity
- * Uses PreparedStatement for secure SQL execution
- */
+
 public class CheckInDAO {
 
-    // =========================================================================
-    // SQL QUERIES
-    // =========================================================================
 
     private static final String INSERT_CHECKIN =
             "INSERT INTO checkins (member_id, check_in_time, notes) VALUES (?, ?, ?)";
@@ -80,28 +74,18 @@ public class CheckInDAO {
     private static final String COUNT_CURRENTLY_CHECKED_IN =
             "SELECT COUNT(*) FROM checkins WHERE check_out_time IS NULL";
 
-    // =========================================================================
-    // DATABASE CONNECTION
-    // =========================================================================
+
 
     private DatabaseConnection dbConnection;
 
-    /**
-     * Constructor - initializes database connection
-     */
+
     public CheckInDAO() {
         this.dbConnection = DatabaseConnection.getInstance();
     }
 
-    // =========================================================================
-    // CREATE OPERATION
-    // =========================================================================
 
-    /**
-     * Insert a new check-in record
-     * @param checkIn CheckIn object to insert
-     * @return Generated ID of the new check-in, or -1 if failed
-     */
+
+
     public int insert(CheckIn checkIn) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -138,14 +122,10 @@ public class CheckInDAO {
         return -1;
     }
 
-    // =========================================================================
-    // READ OPERATIONS
-    // =========================================================================
 
-    /**
-     * Get all check-ins from the database
-     * @return List of all check-ins
-     */
+
+
+
     public List<CheckIn> findAll() {
         List<CheckIn> checkIns = new ArrayList<>();
         Connection conn = null;
@@ -172,11 +152,7 @@ public class CheckInDAO {
         return checkIns;
     }
 
-    /**
-     * Find check-in by ID
-     * @param id CheckIn ID
-     * @return CheckIn object or null if not found
-     */
+
     public CheckIn findById(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -201,11 +177,7 @@ public class CheckInDAO {
         return null;
     }
 
-    /**
-     * Find check-ins by member ID
-     * @param memberId Member ID
-     * @return List of check-ins for the member
-     */
+
     public List<CheckIn> findByMemberId(int memberId) {
         List<CheckIn> checkIns = new ArrayList<>();
         Connection conn = null;
@@ -231,11 +203,7 @@ public class CheckInDAO {
         return checkIns;
     }
 
-    /**
-     * Find active (non-checked-out) check-in for a member
-     * @param memberId Member ID
-     * @return Active CheckIn or null if not found
-     */
+
     public CheckIn findActiveCheckIn(int memberId) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -260,10 +228,8 @@ public class CheckInDAO {
         return null;
     }
 
-    /**
-     * Get today's check-ins
-     * @return List of today's check-ins
-     */
+
+
     public List<CheckIn> findTodaysCheckIns() {
         List<CheckIn> checkIns = new ArrayList<>();
         Connection conn = null;
@@ -288,10 +254,7 @@ public class CheckInDAO {
         return checkIns;
     }
 
-    /**
-     * Get members currently checked in
-     * @return List of active check-ins
-     */
+
     public List<CheckIn> findCurrentlyCheckedIn() {
         List<CheckIn> checkIns = new ArrayList<>();
         Connection conn = null;
@@ -316,17 +279,9 @@ public class CheckInDAO {
         return checkIns;
     }
 
-    // =========================================================================
-    // UPDATE OPERATION (CHECK-OUT)
-    // =========================================================================
 
-    /**
-     * Check out a member (update check-out time and duration)
-     * @param checkInId CheckIn ID
-     * @param checkOutTime Check-out time
-     * @param durationMinutes Duration in minutes
-     * @return true if update successful
-     */
+
+
     public boolean checkOut(int checkInId, LocalDateTime checkOutTime, int durationMinutes) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -355,15 +310,7 @@ public class CheckInDAO {
         return false;
     }
 
-    // =========================================================================
-    // DELETE OPERATION
-    // =========================================================================
 
-    /**
-     * Delete a check-in record
-     * @param id CheckIn ID to delete
-     * @return true if deletion successful
-     */
     public boolean delete(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -389,14 +336,8 @@ public class CheckInDAO {
         return false;
     }
 
-    // =========================================================================
-    // AGGREGATE METHODS
-    // =========================================================================
 
-    /**
-     * Get count of today's check-ins
-     * @return Number of check-ins today
-     */
+
     public int countTodaysCheckIns() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -420,10 +361,7 @@ public class CheckInDAO {
         return 0;
     }
 
-    /**
-     * Get count of members currently checked in
-     * @return Number of members currently in gym
-     */
+
     public int countCurrentlyCheckedIn() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -447,16 +385,7 @@ public class CheckInDAO {
         return 0;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Map ResultSet to CheckIn object
-     * @param rs ResultSet from query
-     * @return CheckIn object
-     * @throws SQLException if mapping fails
-     */
     private CheckIn mapResultSetToCheckIn(ResultSet rs) throws SQLException {
         CheckIn checkIn = new CheckIn();
         checkIn.setId(rs.getInt("id"));
@@ -479,7 +408,7 @@ public class CheckInDAO {
 
         checkIn.setNotes(rs.getString("notes"));
 
-        // Map joined data
+
         try {
             checkIn.setMemberName(rs.getString("member_name"));
         } catch (SQLException e) {
@@ -489,11 +418,7 @@ public class CheckInDAO {
         return checkIn;
     }
 
-    /**
-     * Close database resources
-     * @param rs ResultSet to close
-     * @param pstmt PreparedStatement to close
-     */
+
     private void closeResources(ResultSet rs, PreparedStatement pstmt) {
         try {
             if (rs != null) rs.close();

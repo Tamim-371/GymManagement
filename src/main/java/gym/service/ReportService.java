@@ -16,15 +16,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * ReportService - Handles report generation and data export
- * Uses ArrayList and HashMap (Collections Framework)
- */
+
 public class ReportService {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
+
 
     private MemberService memberService;
     private MembershipPlanService planService;
@@ -32,19 +27,11 @@ public class ReportService {
     private PaymentService paymentService;
     private CheckInService checkInService;
 
-    // Report cache using HashMap
     private HashMap<String, Object> reportCache;
 
-    // Export history using ArrayList
     private ArrayList<String> exportHistory;
 
-    // =========================================================================
-    // CONSTRUCTOR
-    // =========================================================================
 
-    /**
-     * Constructor - initializes services and collections
-     */
     public ReportService() {
         this.memberService = new MemberService();
         this.planService = new MembershipPlanService();
@@ -55,41 +42,29 @@ public class ReportService {
         this.exportHistory = new ArrayList<>();
     }
 
-    // =========================================================================
-    // DASHBOARD STATISTICS
-    // =========================================================================
 
-    /**
-     * Get dashboard overview statistics
-     * @return Map of dashboard statistics
-     */
     public Map<String, Object> getDashboardStatistics() {
         Map<String, Object> stats = new HashMap<>();
 
         try {
-            // Member statistics
             stats.put("totalMembers", memberService.getTotalCount());
             stats.put("activeMembers", memberService.getActiveCount());
             stats.put("expiringMembers", memberService.getExpiringMembers().size());
 
-            // Plan statistics
             stats.put("totalPlans", planService.getTotalCount());
             stats.put("activePlans", planService.getActiveCount());
 
-            // Trainer statistics
             stats.put("totalTrainers", trainerService.getTotalCount());
             stats.put("activeTrainers", trainerService.getActiveCount());
 
-            // Payment statistics
+
             stats.put("totalRevenue", paymentService.getTotalRevenue());
             stats.put("monthlyRevenue", paymentService.getThisMonthsRevenue());
             stats.put("todaysRevenue", paymentService.getTodaysRevenue());
 
-            // Check-in statistics
             stats.put("currentlyInGym", checkInService.getCurrentGymCount());
             stats.put("todaysCheckIns", checkInService.getTodaysCheckInCount());
 
-            // Cache the stats
             reportCache.put("dashboardStats", stats);
 
         } catch (Exception e) {
@@ -99,14 +74,7 @@ public class ReportService {
         return stats;
     }
 
-    // =========================================================================
-    // MEMBER REPORTS
-    // =========================================================================
 
-    /**
-     * Get member overview report
-     * @return Map containing member report data
-     */
     public Map<String, Object> getMemberReport() {
         Map<String, Object> report = new HashMap<>();
 
@@ -121,13 +89,11 @@ public class ReportService {
             report.put("expiringMembers", expiringMembers);
             report.put("expiredMembers", expiredMembers);
 
-            // Counts
             report.put("totalCount", allMembers.size());
             report.put("activeCount", activeMembers.size());
             report.put("expiringCount", expiringMembers.size());
             report.put("expiredCount", expiredMembers.size());
 
-            // Gender distribution
             Map<String, Integer> genderDistribution = new HashMap<>();
             for (Member member : allMembers) {
                 String gender = member.getGender() != null ? member.getGender() : "Unknown";
@@ -142,14 +108,7 @@ public class ReportService {
         return report;
     }
 
-    // =========================================================================
-    // PAYMENT REPORTS
-    // =========================================================================
 
-    /**
-     * Get payment summary report
-     * @return Map containing payment report data
-     */
     public Map<String, Object> getPaymentReport() {
         Map<String, Object> report = new HashMap<>();
 
@@ -162,12 +121,10 @@ public class ReportService {
             report.put("todaysPayments", todaysPayments);
             report.put("monthlyPayments", monthlyPayments);
 
-            // Revenue figures
             report.put("totalRevenue", paymentService.getTotalRevenue());
             report.put("todaysRevenue", paymentService.getTodaysRevenue());
             report.put("monthlyRevenue", paymentService.getThisMonthsRevenue());
 
-            // Payment method breakdown
             report.put("paymentMethodBreakdown", paymentService.getRevenueByPaymentMethod());
 
         } catch (Exception e) {
@@ -177,14 +134,7 @@ public class ReportService {
         return report;
     }
 
-    // =========================================================================
-    // EXPORT FUNCTIONALITY (File I/O)
-    // =========================================================================
 
-    /**
-     * Export members to CSV
-     * @return File path or null if failed
-     */
     public String exportMembersToCSV() {
         try {
             List<Member> members = memberService.getAllMembers();
@@ -203,10 +153,7 @@ public class ReportService {
         }
     }
 
-    /**
-     * Export members to TXT report
-     * @return File path or null if failed
-     */
+
     public String exportMembersToTXT() {
         try {
             List<Member> members = memberService.getAllMembers();
@@ -225,10 +172,7 @@ public class ReportService {
         }
     }
 
-    /**
-     * Export payments to CSV
-     * @return File path or null if failed
-     */
+
     public String exportPaymentsToCSV() {
         try {
             List<Payment> payments = paymentService.getAllPayments();
@@ -247,10 +191,7 @@ public class ReportService {
         }
     }
 
-    /**
-     * Export payment report to TXT
-     * @return File path or null if failed
-     */
+
     public String exportPaymentReportToTXT() {
         try {
             List<Payment> payments = paymentService.getAllPayments();
@@ -269,10 +210,7 @@ public class ReportService {
         }
     }
 
-    /**
-     * Export trainers to CSV
-     * @return File path or null if failed
-     */
+
     public String exportTrainersToCSV() {
         try {
             List<Trainer> trainers = trainerService.getAllTrainers();
@@ -291,10 +229,7 @@ public class ReportService {
         }
     }
 
-    /**
-     * Export membership plans to CSV
-     * @return File path or null if failed
-     */
+
     public String exportPlansToCSV() {
         try {
             List<MembershipPlan> plans = planService.getAllPlans();
@@ -313,10 +248,7 @@ public class ReportService {
         }
     }
 
-    /**
-     * Export check-ins to CSV
-     * @return File path or null if failed
-     */
+
     public String exportCheckInsToCSV() {
         try {
             List<CheckIn> checkIns = checkInService.getTodaysCheckIns();
@@ -335,56 +267,32 @@ public class ReportService {
         }
     }
 
-    // =========================================================================
-    // EXPORT HISTORY (Using ArrayList)
-    // =========================================================================
 
-    /**
-     * Get export history
-     * @return List of export history entries
-     */
     public List<String> getExportHistory() {
         return new ArrayList<>(exportHistory);
     }
 
-    /**
-     * Clear export history
-     */
+
     public void clearExportHistory() {
         exportHistory.clear();
     }
 
-    /**
-     * Open export directory
-     * @return true if successful
-     */
+
     public boolean openExportDirectory() {
         return FileExporter.openExportDirectory();
     }
 
-    // =========================================================================
-    // CACHE MANAGEMENT
-    // =========================================================================
 
-    /**
-     * Clear report cache
-     */
     public void clearCache() {
         reportCache.clear();
     }
 
-    /**
-     * Get cached report
-     * @param key Cache key
-     * @return Cached report or null
-     */
+
     public Object getCachedReport(String key) {
         return reportCache.get(key);
     }
 
-    /**
-     * Refresh all services
-     */
+
     public void refreshAll() {
         memberService.refreshCache();
         planService.refreshCache();

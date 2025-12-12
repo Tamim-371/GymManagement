@@ -18,32 +18,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/**
- * TrainerService - Handles trainer business logic
- * Uses ArrayList and HashMap (Collections Framework)
- */
+
 public class TrainerService {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
+
 
     private TrainerDAO trainerDAO;
 
-    // Cache using ArrayList
     private ArrayList<Trainer> trainerCache;
     private boolean cacheValid;
 
-    // Quick lookup using HashMap
     private HashMap<Integer, Trainer> trainerLookupMap;
 
-    // =========================================================================
-    // CONSTRUCTOR
-    // =========================================================================
 
-    /**
-     * Constructor - initializes DAO and collections
-     */
     public TrainerService() {
         this.trainerDAO = new TrainerDAO();
         this.trainerCache = new ArrayList<>();
@@ -51,15 +38,7 @@ public class TrainerService {
         this.cacheValid = false;
     }
 
-    // =========================================================================
-    // CRUD OPERATIONS
-    // =========================================================================
 
-    /**
-     * Create a new trainer
-     * @param trainer Trainer object to create
-     * @return Generated trainer ID, or -1 if failed
-     */
     public int createTrainer(Trainer trainer) {
         try {
             String validationError = validateTrainer(trainer);
@@ -83,10 +62,7 @@ public class TrainerService {
         }
     }
 
-    /**
-     * Get all trainers
-     * @return List of all trainers
-     */
+
     public List<Trainer> getAllTrainers() {
         try {
             if (cacheValid && !trainerCache.isEmpty()) {
@@ -95,7 +71,6 @@ public class TrainerService {
 
             List<Trainer> trainers = trainerDAO.findAll();
 
-            // Update cache
             trainerCache.clear();
             trainerLookupMap.clear();
             trainerCache.addAll(trainers);
@@ -112,10 +87,7 @@ public class TrainerService {
         }
     }
 
-    /**
-     * Get active trainers only
-     * @return List of active trainers
-     */
+
     public List<Trainer> getActiveTrainers() {
         try {
             return trainerDAO.findActive();
@@ -125,11 +97,7 @@ public class TrainerService {
         }
     }
 
-    /**
-     * Get trainer by ID
-     * @param id Trainer ID
-     * @return Trainer object or null
-     */
+
     public Trainer getTrainerById(int id) {
         try {
             if (cacheValid && trainerLookupMap.containsKey(id)) {
@@ -148,11 +116,7 @@ public class TrainerService {
         }
     }
 
-    /**
-     * Update a trainer
-     * @param trainer Trainer object with updated data
-     * @return true if update successful
-     */
+
     public boolean updateTrainer(Trainer trainer) {
         try {
             String validationError = validateTrainer(trainer);
@@ -176,11 +140,7 @@ public class TrainerService {
         }
     }
 
-    /**
-     * Delete a trainer
-     * @param id Trainer ID to delete
-     * @return true if deletion successful
-     */
+
     public boolean deleteTrainer(int id) {
         try {
             boolean success = trainerDAO.delete(id);
@@ -198,15 +158,7 @@ public class TrainerService {
         }
     }
 
-    // =========================================================================
-    // SEARCH AND FILTER
-    // =========================================================================
 
-    /**
-     * Search trainers
-     * @param keyword Search keyword
-     * @return List of matching trainers
-     */
     public List<Trainer> searchTrainers(String keyword) {
         try {
             if (keyword == null || keyword.trim().isEmpty()) {
@@ -219,11 +171,7 @@ public class TrainerService {
         }
     }
 
-    /**
-     * Get trainers by specialization
-     * @param specialization Specialization to filter by
-     * @return List of trainers with that specialization
-     */
+
     public List<Trainer> filterBySpecialization(String specialization) {
         List<Trainer> allTrainers = getAllTrainers();
         return allTrainers.stream()
@@ -232,10 +180,7 @@ public class TrainerService {
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Get trainers grouped by specialization
-     * @return Map of specialization to trainers
-     */
+
     public Map<String, List<Trainer>> getTrainersBySpecialization() {
         Map<String, List<Trainer>> bySpecialization = new HashMap<>();
 
@@ -248,14 +193,7 @@ public class TrainerService {
         return bySpecialization;
     }
 
-    // =========================================================================
-    // STATISTICS
-    // =========================================================================
 
-    /**
-     * Get trainer statistics
-     * @return Map of statistics
-     */
     public Map<String, Object> getStatistics() {
         Map<String, Object> stats = new HashMap<>();
 
@@ -282,31 +220,17 @@ public class TrainerService {
         return stats;
     }
 
-    /**
-     * Get total count
-     * @return Total number of trainers
-     */
+
     public int getTotalCount() {
         return trainerDAO.count();
     }
 
-    /**
-     * Get active count
-     * @return Number of active trainers
-     */
+
     public int getActiveCount() {
         return trainerDAO.countActive();
     }
 
-    // =========================================================================
-    // VALIDATION
-    // =========================================================================
 
-    /**
-     * Validate trainer data
-     * @param trainer Trainer to validate
-     * @return Error message or null if valid
-     */
     private String validateTrainer(Trainer trainer) {
         if (trainer == null) {
             return "Trainer cannot be null";
@@ -335,22 +259,14 @@ public class TrainerService {
         return null;
     }
 
-    // =========================================================================
-    // CACHE MANAGEMENT
-    // =========================================================================
 
-    /**
-     * Invalidate cache
-     */
     public void invalidateCache() {
         trainerCache.clear();
         trainerLookupMap.clear();
         cacheValid = false;
     }
 
-    /**
-     * Refresh cache
-     */
+
     public void refreshCache() {
         invalidateCache();
         getAllTrainers();

@@ -10,15 +10,10 @@ package gym.model;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/**
- * Trainer entity class - represents personal trainers and instructors
- * employed by the gym
- */
+
 public class Trainer {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
+
 
     private int id;                           // Primary key
     private String firstName;                 // First name
@@ -37,13 +32,7 @@ public class Trainer {
     private LocalDateTime createdAt;          // Creation timestamp
     private LocalDateTime updatedAt;          // Last update timestamp
 
-    // =========================================================================
-    // CONSTRUCTORS
-    // =========================================================================
 
-    /**
-     * Default constructor
-     */
     public Trainer() {
         this.status = "active";
         this.salary = 0.0;
@@ -51,15 +40,7 @@ public class Trainer {
         this.updatedAt = LocalDateTime.now();
     }
 
-    /**
-     * Parameterized constructor for creating new trainers
-     *
-     * @param firstName      First name
-     * @param lastName       Last name
-     * @param email          Email address
-     * @param phone          Phone number
-     * @param specialization Area of expertise
-     */
+
     public Trainer(String firstName, String lastName, String email,
                    String phone, String specialization) {
         this();
@@ -70,9 +51,7 @@ public class Trainer {
         this.specialization = specialization;
     }
 
-    /**
-     * Full constructor with all fields
-     */
+
     public Trainer(int id, String firstName, String lastName, String email,
                    String phone, String address, LocalDate dateOfBirth,
                    String gender, String specialization, String certification,
@@ -96,9 +75,7 @@ public class Trainer {
         this.updatedAt = updatedAt;
     }
 
-    // =========================================================================
-    // GETTERS AND SETTERS
-    // =========================================================================
+
 
     public int getId() {
         return id;
@@ -228,46 +205,27 @@ public class Trainer {
         this.updatedAt = updatedAt;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Get full name of the trainer
-     * @return full name (first + last)
-     */
     public String getFullName() {
         return firstName + " " + lastName;
     }
 
-    /**
-     * Check if trainer is currently active
-     * @return true if status is active
-     */
+
     public boolean isActive() {
         return "active".equalsIgnoreCase(this.status);
     }
 
-    /**
-     * Check if trainer is on leave
-     * @return true if status is on_leave
-     */
+
     public boolean isOnLeave() {
         return "on_leave".equalsIgnoreCase(this.status);
     }
 
-    /**
-     * Get formatted salary string
-     * @return formatted salary with currency symbol
-     */
+
     public String getFormattedSalary() {
         return String.format("$%.2f", salary);
     }
 
-    /**
-     * Get certifications as array
-     * @return array of certification strings
-     */
+
     public String[] getCertificationsArray() {
         if (certification != null && !certification.isEmpty()) {
             return certification.split(",\\s*");
@@ -275,10 +233,7 @@ public class Trainer {
         return new String[0];
     }
 
-    /**
-     * Calculate age based on date of birth
-     * @return age in years, or -1 if DOB not set
-     */
+
     public int getAge() {
         if (dateOfBirth != null) {
             return LocalDate.now().getYear() - dateOfBirth.getYear();

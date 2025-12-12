@@ -16,15 +16,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * PaymentDAO - Implements CRUD operations for Payment entity
- * Uses PreparedStatement for secure SQL execution
- */
+
 public class PaymentDAO {
 
-    // =========================================================================
-    // SQL QUERIES
-    // =========================================================================
+
 
     private static final String INSERT_PAYMENT =
             "INSERT INTO payments (member_id, amount, payment_date, payment_method, " +
@@ -89,28 +84,15 @@ public class PaymentDAO {
                     "LEFT JOIN users u ON p.processed_by = u.id " +
                     "ORDER BY p.payment_date DESC LIMIT ?";
 
-    // =========================================================================
-    // DATABASE CONNECTION
-    // =========================================================================
 
     private DatabaseConnection dbConnection;
 
-    /**
-     * Constructor - initializes database connection
-     */
+
     public PaymentDAO() {
         this.dbConnection = DatabaseConnection.getInstance();
     }
 
-    // =========================================================================
-    // CREATE OPERATION
-    // =========================================================================
 
-    /**
-     * Insert a new payment into the database
-     * @param payment Payment object to insert
-     * @return Generated ID of the new payment, or -1 if failed
-     */
     public int insert(Payment payment) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -157,14 +139,7 @@ public class PaymentDAO {
         return -1;
     }
 
-    // =========================================================================
-    // READ OPERATIONS
-    // =========================================================================
 
-    /**
-     * Get all payments from the database
-     * @return List of all payments
-     */
     public List<Payment> findAll() {
         List<Payment> payments = new ArrayList<>();
         Connection conn = null;
@@ -191,11 +166,7 @@ public class PaymentDAO {
         return payments;
     }
 
-    /**
-     * Find payment by ID
-     * @param id Payment ID
-     * @return Payment object or null if not found
-     */
+
     public Payment findById(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -220,11 +191,7 @@ public class PaymentDAO {
         return null;
     }
 
-    /**
-     * Find payments by member ID
-     * @param memberId Member ID
-     * @return List of payments for the member
-     */
+
     public List<Payment> findByMemberId(int memberId) {
         List<Payment> payments = new ArrayList<>();
         Connection conn = null;
@@ -250,12 +217,7 @@ public class PaymentDAO {
         return payments;
     }
 
-    /**
-     * Find payments within a date range
-     * @param startDate Start date (yyyy-MM-dd)
-     * @param endDate End date (yyyy-MM-dd)
-     * @return List of payments in the date range
-     */
+
     public List<Payment> findByDateRange(String startDate, String endDate) {
         List<Payment> payments = new ArrayList<>();
         Connection conn = null;
@@ -282,11 +244,7 @@ public class PaymentDAO {
         return payments;
     }
 
-    /**
-     * Get recent payments
-     * @param limit Number of payments to retrieve
-     * @return List of recent payments
-     */
+
     public List<Payment> findRecent(int limit) {
         List<Payment> payments = new ArrayList<>();
         Connection conn = null;
@@ -312,15 +270,7 @@ public class PaymentDAO {
         return payments;
     }
 
-    // =========================================================================
-    // UPDATE OPERATION
-    // =========================================================================
 
-    /**
-     * Update an existing payment
-     * @param payment Payment object with updated data
-     * @return true if update successful
-     */
     public boolean update(Payment payment) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -354,15 +304,7 @@ public class PaymentDAO {
         return false;
     }
 
-    // =========================================================================
-    // DELETE OPERATION
-    // =========================================================================
 
-    /**
-     * Delete a payment from the database
-     * @param id Payment ID to delete
-     * @return true if deletion successful
-     */
     public boolean delete(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -388,14 +330,7 @@ public class PaymentDAO {
         return false;
     }
 
-    // =========================================================================
-    // AGGREGATE METHODS
-    // =========================================================================
 
-    /**
-     * Get total count of payments
-     * @return Total number of payments
-     */
     public int count() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -419,10 +354,7 @@ public class PaymentDAO {
         return 0;
     }
 
-    /**
-     * Get total revenue (sum of completed payments)
-     * @return Total revenue amount
-     */
+
     public double getTotalRevenue() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -446,12 +378,7 @@ public class PaymentDAO {
         return 0.0;
     }
 
-    /**
-     * Get revenue for a date range
-     * @param startDate Start date (yyyy-MM-dd)
-     * @param endDate End date (yyyy-MM-dd)
-     * @return Revenue amount for the period
-     */
+
     public double getRevenueByDateRange(String startDate, String endDate) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -477,16 +404,7 @@ public class PaymentDAO {
         return 0.0;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Map ResultSet to Payment object
-     * @param rs ResultSet from query
-     * @return Payment object
-     * @throws SQLException if mapping fails
-     */
     private Payment mapResultSetToPayment(ResultSet rs) throws SQLException {
         Payment payment = new Payment();
         payment.setId(rs.getInt("id"));
@@ -514,7 +432,7 @@ public class PaymentDAO {
             payment.setCreatedAt(LocalDateTime.parse(createdAtStr.replace(" ", "T")));
         }
 
-        // Map joined data
+
         try {
             payment.setMemberName(rs.getString("member_name"));
             payment.setProcessedByName(rs.getString("processed_by_name"));
@@ -525,11 +443,7 @@ public class PaymentDAO {
         return payment;
     }
 
-    /**
-     * Close database resources
-     * @param rs ResultSet to close
-     * @param pstmt PreparedStatement to close
-     */
+
     private void closeResources(ResultSet rs, PreparedStatement pstmt) {
         try {
             if (rs != null) rs.close();

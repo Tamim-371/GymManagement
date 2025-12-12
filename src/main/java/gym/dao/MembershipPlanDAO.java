@@ -16,15 +16,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * MembershipPlanDAO - Implements CRUD operations for MembershipPlan entity
- * Uses PreparedStatement for secure SQL execution
- */
+
 public class MembershipPlanDAO {
 
-    // =========================================================================
-    // SQL QUERIES
-    // =========================================================================
+
 
     private static final String INSERT_PLAN =
             "INSERT INTO membership_plans (name, description, duration_months, price, " +
@@ -53,28 +48,16 @@ public class MembershipPlanDAO {
     private static final String COUNT_ACTIVE_PLANS =
             "SELECT COUNT(*) FROM membership_plans WHERE status = 'active'";
 
-    // =========================================================================
-    // DATABASE CONNECTION
-    // =========================================================================
+
 
     private DatabaseConnection dbConnection;
 
-    /**
-     * Constructor - initializes database connection
-     */
+
     public MembershipPlanDAO() {
         this.dbConnection = DatabaseConnection.getInstance();
     }
 
-    // =========================================================================
-    // CREATE OPERATION
-    // =========================================================================
 
-    /**
-     * Insert a new membership plan into the database
-     * @param plan MembershipPlan object to insert
-     * @return Generated ID of the new plan, or -1 if failed
-     */
     public int insert(MembershipPlan plan) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -114,14 +97,7 @@ public class MembershipPlanDAO {
         return -1;
     }
 
-    // =========================================================================
-    // READ OPERATIONS
-    // =========================================================================
 
-    /**
-     * Get all membership plans from the database
-     * @return List of all membership plans
-     */
     public List<MembershipPlan> findAll() {
         List<MembershipPlan> plans = new ArrayList<>();
         Connection conn = null;
@@ -148,10 +124,7 @@ public class MembershipPlanDAO {
         return plans;
     }
 
-    /**
-     * Get all active membership plans
-     * @return List of active membership plans
-     */
+
     public List<MembershipPlan> findActive() {
         List<MembershipPlan> plans = new ArrayList<>();
         Connection conn = null;
@@ -176,11 +149,7 @@ public class MembershipPlanDAO {
         return plans;
     }
 
-    /**
-     * Find membership plan by ID
-     * @param id Plan ID
-     * @return MembershipPlan object or null if not found
-     */
+
     public MembershipPlan findById(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -205,15 +174,7 @@ public class MembershipPlanDAO {
         return null;
     }
 
-    // =========================================================================
-    // UPDATE OPERATION
-    // =========================================================================
 
-    /**
-     * Update an existing membership plan
-     * @param plan MembershipPlan object with updated data
-     * @return true if update successful
-     */
     public boolean update(MembershipPlan plan) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -248,15 +209,7 @@ public class MembershipPlanDAO {
         return false;
     }
 
-    // =========================================================================
-    // DELETE OPERATION
-    // =========================================================================
 
-    /**
-     * Delete a membership plan from the database
-     * @param id Plan ID to delete
-     * @return true if deletion successful
-     */
     public boolean delete(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -282,14 +235,7 @@ public class MembershipPlanDAO {
         return false;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Get total count of membership plans
-     * @return Total number of plans
-     */
     public int count() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -313,10 +259,7 @@ public class MembershipPlanDAO {
         return 0;
     }
 
-    /**
-     * Get count of active membership plans
-     * @return Number of active plans
-     */
+
     public int countActive() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -340,12 +283,7 @@ public class MembershipPlanDAO {
         return 0;
     }
 
-    /**
-     * Map ResultSet to MembershipPlan object
-     * @param rs ResultSet from query
-     * @return MembershipPlan object
-     * @throws SQLException if mapping fails
-     */
+
     private MembershipPlan mapResultSetToPlan(ResultSet rs) throws SQLException {
         MembershipPlan plan = new MembershipPlan();
         plan.setId(rs.getInt("id"));
@@ -372,11 +310,7 @@ public class MembershipPlanDAO {
         return plan;
     }
 
-    /**
-     * Close database resources
-     * @param rs ResultSet to close
-     * @param pstmt PreparedStatement to close
-     */
+
     private void closeResources(ResultSet rs, PreparedStatement pstmt) {
         try {
             if (rs != null) rs.close();

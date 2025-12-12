@@ -17,15 +17,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * TrainerDAO - Implements CRUD operations for Trainer entity
- * Uses PreparedStatement for secure SQL execution
- */
+
 public class TrainerDAO {
 
-    // =========================================================================
-    // SQL QUERIES
-    // =========================================================================
 
     private static final String INSERT_TRAINER =
             "INSERT INTO trainers (first_name, last_name, email, phone, address, " +
@@ -60,28 +54,16 @@ public class TrainerDAO {
     private static final String COUNT_ACTIVE_TRAINERS =
             "SELECT COUNT(*) FROM trainers WHERE status = 'active'";
 
-    // =========================================================================
-    // DATABASE CONNECTION
-    // =========================================================================
 
     private DatabaseConnection dbConnection;
 
-    /**
-     * Constructor - initializes database connection
-     */
+
     public TrainerDAO() {
         this.dbConnection = DatabaseConnection.getInstance();
     }
 
-    // =========================================================================
-    // CREATE OPERATION
-    // =========================================================================
 
-    /**
-     * Insert a new trainer into the database
-     * @param trainer Trainer object to insert
-     * @return Generated ID of the new trainer, or -1 if failed
-     */
+
     public int insert(Trainer trainer) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -128,14 +110,7 @@ public class TrainerDAO {
         return -1;
     }
 
-    // =========================================================================
-    // READ OPERATIONS
-    // =========================================================================
 
-    /**
-     * Get all trainers from the database
-     * @return List of all trainers
-     */
     public List<Trainer> findAll() {
         List<Trainer> trainers = new ArrayList<>();
         Connection conn = null;
@@ -162,10 +137,7 @@ public class TrainerDAO {
         return trainers;
     }
 
-    /**
-     * Get all active trainers
-     * @return List of active trainers
-     */
+
     public List<Trainer> findActive() {
         List<Trainer> trainers = new ArrayList<>();
         Connection conn = null;
@@ -190,11 +162,7 @@ public class TrainerDAO {
         return trainers;
     }
 
-    /**
-     * Find trainer by ID
-     * @param id Trainer ID
-     * @return Trainer object or null if not found
-     */
+
     public Trainer findById(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -219,11 +187,7 @@ public class TrainerDAO {
         return null;
     }
 
-    /**
-     * Search trainers by keyword
-     * @param keyword Search keyword
-     * @return List of matching trainers
-     */
+
     public List<Trainer> search(String keyword) {
         List<Trainer> trainers = new ArrayList<>();
         Connection conn = null;
@@ -253,15 +217,7 @@ public class TrainerDAO {
         return trainers;
     }
 
-    // =========================================================================
-    // UPDATE OPERATION
-    // =========================================================================
 
-    /**
-     * Update an existing trainer
-     * @param trainer Trainer object with updated data
-     * @return true if update successful
-     */
     public boolean update(Trainer trainer) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -303,15 +259,7 @@ public class TrainerDAO {
         return false;
     }
 
-    // =========================================================================
-    // DELETE OPERATION
-    // =========================================================================
 
-    /**
-     * Delete a trainer from the database
-     * @param id Trainer ID to delete
-     * @return true if deletion successful
-     */
     public boolean delete(int id) {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -337,14 +285,7 @@ public class TrainerDAO {
         return false;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Get total count of trainers
-     * @return Total number of trainers
-     */
     public int count() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -368,10 +309,7 @@ public class TrainerDAO {
         return 0;
     }
 
-    /**
-     * Get count of active trainers
-     * @return Number of active trainers
-     */
+
     public int countActive() {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -395,12 +333,7 @@ public class TrainerDAO {
         return 0;
     }
 
-    /**
-     * Map ResultSet to Trainer object
-     * @param rs ResultSet from query
-     * @return Trainer object
-     * @throws SQLException if mapping fails
-     */
+
     private Trainer mapResultSetToTrainer(ResultSet rs) throws SQLException {
         Trainer trainer = new Trainer();
         trainer.setId(rs.getInt("id"));
@@ -442,11 +375,7 @@ public class TrainerDAO {
         return trainer;
     }
 
-    /**
-     * Close database resources
-     * @param rs ResultSet to close
-     * @param pstmt PreparedStatement to close
-     */
+
     private void closeResources(ResultSet rs, PreparedStatement pstmt) {
         try {
             if (rs != null) rs.close();

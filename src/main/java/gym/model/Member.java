@@ -11,15 +11,10 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
-/**
- * Member entity class - represents gym members with their personal
- * information and membership details
- */
+
 public class Member {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
+
 
     private int id;                           // Primary key
     private String firstName;                 // First name
@@ -41,17 +36,11 @@ public class Member {
     private LocalDateTime createdAt;          // Creation timestamp
     private LocalDateTime updatedAt;          // Last update timestamp
 
-    // Transient fields for display purposes (not persisted)
+
     private String membershipPlanName;        // Name of the membership plan
     private String trainerName;               // Name of assigned trainer
 
-    // =========================================================================
-    // CONSTRUCTORS
-    // =========================================================================
 
-    /**
-     * Default constructor
-     */
     public Member() {
         this.status = "active";
         this.joinDate = LocalDate.now();
@@ -59,15 +48,7 @@ public class Member {
         this.updatedAt = LocalDateTime.now();
     }
 
-    /**
-     * Parameterized constructor for creating new members
-     *
-     * @param firstName        First name
-     * @param lastName         Last name
-     * @param email            Email address
-     * @param phone            Phone number
-     * @param membershipPlanId Membership plan ID
-     */
+
     public Member(String firstName, String lastName, String email,
                   String phone, int membershipPlanId) {
         this();
@@ -78,9 +59,7 @@ public class Member {
         this.membershipPlanId = membershipPlanId;
     }
 
-    /**
-     * Full constructor with all fields
-     */
+
     public Member(int id, String firstName, String lastName, String email,
                   String phone, String address, LocalDate dateOfBirth,
                   String gender, String emergencyContact, String emergencyPhone,
@@ -108,9 +87,7 @@ public class Member {
         this.updatedAt = updatedAt;
     }
 
-    // =========================================================================
-    // GETTERS AND SETTERS
-    // =========================================================================
+
 
     public int getId() {
         return id;
@@ -280,30 +257,17 @@ public class Member {
         this.trainerName = trainerName;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Get full name of the member
-     * @return full name (first + last)
-     */
     public String getFullName() {
         return firstName + " " + lastName;
     }
 
-    /**
-     * Check if membership is currently active
-     * @return true if status is active
-     */
+
     public boolean isActive() {
         return "active".equalsIgnoreCase(this.status);
     }
 
-    /**
-     * Check if membership has expired
-     * @return true if expiry date is in the past
-     */
+
     public boolean isExpired() {
         if (expiryDate == null) {
             return false;
@@ -311,10 +275,7 @@ public class Member {
         return LocalDate.now().isAfter(expiryDate);
     }
 
-    /**
-     * Check if membership is about to expire (within 7 days)
-     * @return true if expiring within 7 days
-     */
+
     public boolean isExpiringSoon() {
         if (expiryDate == null) {
             return false;
@@ -323,10 +284,7 @@ public class Member {
         return daysUntilExpiry >= 0 && daysUntilExpiry <= 7;
     }
 
-    /**
-     * Get days remaining until membership expires
-     * @return number of days, or -1 if already expired
-     */
+
     public long getDaysRemaining() {
         if (expiryDate == null) {
             return -1;
@@ -335,10 +293,7 @@ public class Member {
         return Math.max(days, -1);
     }
 
-    /**
-     * Calculate age based on date of birth
-     * @return age in years, or -1 if DOB not set
-     */
+
     public int getAge() {
         if (dateOfBirth != null) {
             return (int) ChronoUnit.YEARS.between(dateOfBirth, LocalDate.now());
@@ -346,10 +301,7 @@ public class Member {
         return -1;
     }
 
-    /**
-     * Get membership status display string
-     * @return formatted status with days remaining
-     */
+
     public String getMembershipStatusDisplay() {
         if (isExpired()) {
             return "Expired";

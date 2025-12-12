@@ -9,15 +9,10 @@ package gym.model;
 
 import java.time.LocalDateTime;
 
-/**
- * MembershipPlan entity class - represents different membership options
- * offered by the gym with pricing and duration information
- */
+
 public class MembershipPlan {
 
-    // =========================================================================
-    // INSTANCE VARIABLES
-    // =========================================================================
+
 
     private int id;                           // Primary key
     private String name;                      // Plan name (e.g., "Premium Monthly")
@@ -31,13 +26,7 @@ public class MembershipPlan {
     private LocalDateTime createdAt;          // Creation timestamp
     private LocalDateTime updatedAt;          // Last update timestamp
 
-    // =========================================================================
-    // CONSTRUCTORS
-    // =========================================================================
 
-    /**
-     * Default constructor
-     */
     public MembershipPlan() {
         this.status = "active";
         this.maxFreezeDays = 0;
@@ -46,15 +35,7 @@ public class MembershipPlan {
         this.updatedAt = LocalDateTime.now();
     }
 
-    /**
-     * Parameterized constructor for creating new plans
-     *
-     * @param name           Plan name
-     * @param description    Plan description
-     * @param durationMonths Duration in months
-     * @param price          Price
-     * @param features       Features list
-     */
+
     public MembershipPlan(String name, String description, int durationMonths,
                           double price, String features) {
         this();
@@ -65,9 +46,7 @@ public class MembershipPlan {
         this.features = features;
     }
 
-    /**
-     * Full constructor with all fields
-     */
+
     public MembershipPlan(int id, String name, String description, int durationMonths,
                           double price, String features, int maxFreezeDays,
                           int guestPasses, String status, LocalDateTime createdAt,
@@ -85,9 +64,7 @@ public class MembershipPlan {
         this.updatedAt = updatedAt;
     }
 
-    // =========================================================================
-    // GETTERS AND SETTERS
-    // =========================================================================
+
 
     public int getId() {
         return id;
@@ -177,22 +154,12 @@ public class MembershipPlan {
         this.updatedAt = updatedAt;
     }
 
-    // =========================================================================
-    // UTILITY METHODS
-    // =========================================================================
 
-    /**
-     * Check if plan is currently active
-     * @return true if status is active
-     */
     public boolean isActive() {
         return "active".equalsIgnoreCase(this.status);
     }
 
-    /**
-     * Calculate monthly price (for comparison)
-     * @return price per month
-     */
+
     public double getMonthlyPrice() {
         if (durationMonths > 0) {
             return price / durationMonths;
@@ -200,10 +167,7 @@ public class MembershipPlan {
         return price;
     }
 
-    /**
-     * Get features as array
-     * @return array of feature strings
-     */
+
     public String[] getFeaturesArray() {
         if (features != null && !features.isEmpty()) {
             return features.split(",\\s*");
@@ -211,18 +175,12 @@ public class MembershipPlan {
         return new String[0];
     }
 
-    /**
-     * Get formatted price string
-     * @return formatted price with currency symbol
-     */
+
     public String getFormattedPrice() {
         return String.format("$%.2f", price);
     }
 
-    /**
-     * Get duration display string
-     * @return formatted duration string
-     */
+
     public String getDurationDisplay() {
         if (durationMonths == 1) {
             return "1 Month";
